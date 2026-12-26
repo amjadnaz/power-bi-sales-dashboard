@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amjad Nazeer: data modeling, analytics and Power BI dashboards</title>
+<meta name="description" content="A Power BI learning project by Amjad Nazeer: 23 messy sheets turned into a star schema, a set of tested measures and a four-page sales dashboard.">
+<link rel="canonical" href="https://amjadnaz.github.io/power-bi-sales-dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amjadnaz.github.io/power-bi-sales-dashboard/">
+<meta property="og:title" content="Sales dashboard in Power BI, by Amjad Nazeer">
+<meta property="og:description" content="A learning project: 23 messy sheets turned into a data model, tested measures and a four-page report.">
+<meta property="og:image" content="https://amjadnaz.github.io/power-bi-sales-dashboard/assets/brag.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Amjad Nazeer: data modeling, analytics and Power BI dashboards, with a small picture of the sales dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1B2A41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2A41'/%3E%3Cpath d='M4 13V7h3v6zM9 13V3h3v10z' fill='%23E0A458'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.model, .model + .key, .switch, #sheetshead, .blank, .stage, .bug, .cash, .daxhead, .dax, .tests .scroll, #gallery:empty { display: none; } .skills .pic:has(#ministar) { display: none; } .limits { margin-bottom: 0; } .answers + * + h3, .answers ~ h3 { margin-top: 3rem; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<!-- Laid out like the view switcher on the left edge of Power BI Desktop -->
+<nav class="rail" aria-label="Sections">
+  <a href="#modeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v5H3zM14 15h7v5h-7zM3 15h7v5H3zM6.5 9v6M10 17.500h4M10 6.500h7.500V15"/></svg>Modeling</a>
+  <a href="#analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12.500 15.500H17"/></svg>Analytics</a>
+  <a href="#dashboards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5.500 20v-7h3v7M10.500 20V4h3v16M15.500 20V9h3v11"/></svg>Dashboards</a>
+  <a href="#credits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8.500 11h7M8.500 15h7"/></svg>Credits</a>
+</nav>
+
+<main id="main">
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="who">Amjad Nazeer</p>
+          <h1>I turned 23 messy sheets into a Power BI dashboard</h1>
+          <p class="lead">I built this to learn Power BI, using the dataset and the model design from the <a href="https://www.youtube.com/watch?v=0A2k62YEbfI">Data with Baraa course</a>. It covers the data model, the measures and a four-page report.</p>
+        </div>
+        <figure class="launch">
+          <video controls playsinline preload="none" poster="assets/brag.jpg" src="assets/brag.mp4" width="1920" height="1080" aria-label="Launch video, 25 seconds, with music and no speech. It shows the star schema, the blank month fix, the growth bug and the four dashboard pages. All of it is also on this page."></video>
+          <figcaption>The project in 25 seconds</figcaption>
+        </figure>
+      </div>
+
+      <div class="skills">
+        <a href="#modeling">
+          <span class="pic"><svg id="ministar" aria-hidden="true"></svg></span>
+          <strong>Data modeling</strong>
+          <span>23 sheets became one star schema, with 6 dimensions and 6 facts.</span>
+        </a>
+        <a href="#analytics">
+          <span class="pic flip"><s data-growth-bug="wrong">+1.7%</s><b data-growth-bug="right">−3.5%</b></span>
+          <strong>Analytics</strong>
+          <span>I found a bug that turned a 3.5% fall into a 1.7% rise.</span>
+        </a>
+        <a href="#dashboards">
+          <span class="pic"><img src="assets/screens/overview.webp" width="1300" height="731" alt=""></span>
+          <strong>Power BI dashboards</strong>
+          <span>Four pages. I checked <span data-n="compared">433</span> values against the source data, and all of them matched.</span>
+        </a>
+      </div>
+      <p class="note"><span data-n="madeup">The data is made up, and 17 of the 97 orders were added by a script.</span></p>
+      <noscript><p>The charts on this page need JavaScript. The same numbers are in the <a href="https://github.com/amjadnaz/power-bi-sales-dashboard/tree/HEAD/docs">project’s docs folder</a>.</p></noscript>
+    </div>
+  </header>
+
+  <section id="modeling">
+    <div class="wrap">
+      <h2>Data modeling</h2>
+      <p class="lead">The model design follows the Data with Baraa course. The workbook had 23 sheets. <span data-n="used">17</span> of them feed the star schema. The other <span data-n="unused">6</span> were not needed. Select a table to see its row meaning, its keys and the sheets it came from.</p>
+      <p class="lead">Fact tables hold things that happened, such as orders. Dimension tables describe them, such as customers and products. Together they make a star schema.</p>
+
+      <h3 class="small" id="sheetshead">Sheets in the workbook</h3>
+      <ul class="sheets" id="sheets" aria-labelledby="sheetshead"></ul>
+
+      <div class="model">
+        <div class="map" id="map">
+          <svg id="wires" aria-hidden="true"></svg>
+          <div class="col" data-col="left" role="group" aria-label="Fact tables"></div>
+          <div class="col" data-col="mid" role="group" aria-label="Dimension tables"></div>
+          <div class="col" data-col="right" role="group" aria-label="More fact tables"></div>
+        </div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+      <ul class="key dark">
+        <li><i class="ndim"></i>Dimension</li>
+        <li><i class="nfact"></i>Fact</li>
+        <li><i class="lon"></i>Active link</li>
+        <li><i class="loff"></i>Off until a measure asks for it</li>
+        <li><button type="button" class="text" data-proof="star">See the model in Power BI</button></li>
+      </ul>
+
+      <div class="three">
+        <div>
+          <h3>Row meaning first</h3>
+          <p>Before I join a table, I say what one row stands for. <code>fact_sales</code> has one row per order line. <code>fact_order_process</code> has <span data-n="process_rows">117</span> rows for <span data-n="orders">97</span> orders, because an order repeats when it ships in two parcels or is paid twice.</p>
+        </div>
+        <div>
+          <h3>Keys you can recognize</h3>
+          <p>A key made in the model ends in <code>_key</code>. An ID from the source keeps <code>_id</code>. Order lines use the product name, so I left out two product rows that repeated a name. They would have doubled some order lines.</p>
+        </div>
+        <div>
+          <h3>The right date link</h3>
+          <p>Campaigns link to the calendar by their end date, so all <span data-n="summer">14,608</span> of the Summer Sale spend landed in July. A second link, switched on by one measure, puts <span data-n="june">7,473</span> back in June.</p>
+        </div>
+      </div>
+
+      <div class="blank">
+        <div>
+          <h3>The month that was blank</h3>
+          <p>The diagram looked right. Then I asked it for sales by month.</p>
+          <div class="switch" role="radiogroup" aria-label="Type of the order date column">
+            <button type="button" role="radio" data-fix="0">Date and time</button>
+            <button type="button" role="radio" data-fix="1">Date only</button>
+          </div>
+          <p id="blanktext" aria-live="polite"></p>
+        </div>
+        <figure>
+          <figcaption>Sales by month, original data</figcaption>
+          <svg id="blank" role="img"></svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="analytics" class="night">
+    <div class="wrap">
+      <h2>Analytics</h2>
+      <p class="lead">Are sales growing? The answer depends on which months are counted. Here are three ways to count them.</p>
+
+      <div class="answers" role="radiogroup" aria-label="Which months to count">
+        <button type="button" role="radio" data-view="original"><b data-growth="original">−2.2%</b><span>Full years, original data</span></button>
+        <button type="button" role="radio" data-view="window"><b data-growth="window">+25.2%</b><span>February to October only</span></button>
+        <button type="button" role="radio" data-view="complete"><b data-growth="complete">−3.5%</b><span>Both years complete</span></button>
+      </div>
+      <div class="stage">
+        <div class="reason" aria-live="polite">
+          <p id="reason"></p>
+          <dl id="counted"></dl>
+        </div>
+        <figure>
+          <ul class="key">
+            <li><i class="k25"></i>2025</li>
+            <li><i class="k26"></i>2026</li>
+            <li data-key="empty"><i class="kno"></i>No orders</li>
+            <li data-key="added"><i class="kadd"></i>Added by script</li>
+            <li data-key="out"><i class="kout"></i>Not counted</li>
+          </ul>
+          <div class="plot" id="plot" tabindex="0" role="group" aria-label="Sales by month for 2025 and 2026. Use the left and right arrow keys to read each month.">
+            <svg id="chart" aria-hidden="true"></svg>
+          </div>
+          <p class="readout" id="readout" aria-live="polite"></p>
+          <details>
+            <summary>See the numbers as a table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="Sales by month"><table id="table"></table></div>
+          </details>
+        </figure>
+      </div>
+
+      <div class="bug">
+        <div>
+          <h3>Two missing orders changed the sign</h3>
+          <p id="bugtext"></p>
+          <p class="swap"><span><b id="wrong"></b> with <code>EDATE</code></span><span><b id="right"></b> with <code>EOMONTH</code></span></p>
+        </div>
+        <figure>
+          <figcaption id="deccap"></figcaption>
+          <svg id="december" role="img"></svg>
+        </figure>
+      </div>
+
+      <div class="cash">
+        <div>
+          <h3>Order to cash: where the days go</h3>
+          <p id="cashtext"></p>
+        </div>
+        <ol id="steps" aria-label="Average days for each step"></ol>
+        <p id="opentext"></p>
+      </div>
+
+      <h3 class="daxhead">Five of the <span data-n="measure_count">48</span> measures</h3>
+      <div class="dax">
+        <div role="tablist" aria-label="Measures" aria-orientation="vertical" id="tabs"></div>
+        <div role="tabpanel" id="code" tabindex="0"></div>
+      </div>
+
+      <h3>What this data can’t show</h3>
+      <ul class="limits">
+        <li><strong>A trend.</strong> There are <span data-n="orders">97</span> orders in two years. A few large ones can flip the sign.</li>
+        <li><strong>Performance against target.</strong> Each target is that month’s sales plus about 5%. Reaching <span data-n="target">95.3%</span> was built in.</li>
+        <li><strong>What a campaign sold.</strong> Orders are not linked to campaigns, so I can’t say that one caused a sale.</li>
+        <li><strong>The final margin.</strong> Discounts worth <span data-n="discounts">33,134</span> are recorded but not taken off sales. In a real job I would ask finance which number they use.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dashboards">
+    <div class="wrap">
+      <h2>Power BI dashboards</h2>
+      <p class="lead">Each chart answers a question a manager might ask. There are four pages. Select a picture to see it larger.</p>
+      <div class="gallery" id="gallery"></div>
+      <noscript><div class="gallery"><img src="assets/screens/overview.webp" width="1300" height="731" loading="lazy" alt="The Overview page of the Power BI report."><img src="assets/screens/customers.webp" width="1300" height="731" loading="lazy" alt="The Customers page of the Power BI report."><img src="assets/screens/order-to-cash.webp" width="1300" height="731" loading="lazy" alt="The Order to cash page of the Power BI report."><img src="assets/screens/campaigns.webp" width="1300" height="731" loading="lazy" alt="The Campaigns page of the Power BI report."></div></noscript>
+
+      <h3 class="clipshead">The report in use</h3>
+      <div class="clips">
+        <figure><video controls muted playsinline preload="none" poster="assets/clips/click-to-filter.jpg" src="assets/clips/click-to-filter.mp4" width="1920" height="1080" aria-label="Screen recording, 19 seconds, no sound: clicking a region, then a customer"></video><figcaption><strong>Click a bar to filter the page.</strong> Europe first, then one customer. The top-five share follows the region, but it ignores a click on one customer.</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="assets/clips/year-filter.jpg" src="assets/clips/year-filter.mp4" width="1920" height="1080" aria-label="Screen recording, 29 seconds, no sound: choosing 2025, then 2026"></video><figcaption><strong>Pick a year.</strong> The totals and charts change. Sales growth stays at −3.5%, because it always compares both years.</figcaption></figure>
+        <figure><video controls muted playsinline preload="none" poster="assets/clips/page-tour.jpg" src="assets/clips/page-tour.mp4" width="1920" height="1080" aria-label="Screen recording, 23 seconds, no sound: moving through the four pages"></video><figcaption><strong>Move between the pages.</strong> The same menu sits at the top of all four.</figcaption></figure>
+      </div>
+
+      <div class="tests">
+        <div>
+          <h3>Tested with filters on</h3>
+          <p>A measure can be right in total and wrong in the detail. So a Python script works out the numbers straight from the workbook, without reading the model. I compared <span data-n="compared">433</span> values with what Power BI returned, and none were different.</p>
+          <p>The rows I added have their own check. They must pass <span data-n="rules">53</span> rules, and the original rows must stay as they were.</p>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Filter tests"><table id="filters"><caption>Four of the filter tests</caption></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="credits">
+  <div class="wrap">
+    <h2>Credits</h2>
+    <div class="credits">
+      <div>
+        <p class="mine">I designed and built most of this project myself, with some help from AI along the way.</p>
+        <p>The dataset and the model design come from the free course by Data with Baraa. The questions, the measures and the dashboard came afterwards.</p>
+        <p><span data-n="madeup">The data is made up, and 17 of the 97 orders were added by a script.</span></p>
+      </div>
+      <ul id="links"></ul>
+    </div>
+  </div>
+</footer>
+
+<dialog id="box" aria-labelledby="boxtitle">
+  <div class="boxbar">
+    <h2 id="boxtitle"></h2>
+    <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="view" id="view" tabindex="0" role="region" aria-label="Picture"><img id="big" alt=""></div>
+  <div class="boxnav" id="boxnav">
+    <button type="button" id="prev">Previous page</button>
+    <button type="button" id="next">Next page</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
