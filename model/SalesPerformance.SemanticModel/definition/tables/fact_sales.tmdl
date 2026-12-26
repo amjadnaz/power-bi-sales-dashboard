@@ -24,7 +24,7 @@ table fact_sales
 
 	column unit_price
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_price
 
 		annotation SummarizationSetBy = Automatic
@@ -33,7 +33,7 @@ table fact_sales
 
 	column unit_cost
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: unit_cost
 
 		annotation SummarizationSetBy = Automatic
@@ -42,7 +42,7 @@ table fact_sales
 
 	column discount_percentage
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: discount_percentage
 
 		annotation SummarizationSetBy = Automatic

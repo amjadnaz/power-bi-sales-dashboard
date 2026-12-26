@@ -15,10 +15,10 @@ table dim_geo
 
 		annotation SummarizationSetBy = Automatic
 
-	column Region
+	column region
 		dataType: string
 		summarizeBy: none
-		sourceColumn: Region
+		sourceColumn: region
 
 		annotation SummarizationSetBy = Automatic
 
@@ -32,7 +32,7 @@ table dim_geo
 				  #"Added index" = Table.AddIndexColumn(#"Removed duplicates", "Index", 1, 1, Int64.Type),
 				  #"Renamed columns" = Table.RenameColumns(#"Added index", {{"Index", "geo_key"}}),
 				  #"Reordered columns" = Table.ReorderColumns(#"Renamed columns", {"geo_key", "CityName", "RegionName"}),
-				  #"Renamed columns 1" = Table.RenameColumns(#"Reordered columns", {{"CityName", "city"}, {"RegionName", "Region"}})
+				  #"Renamed columns 1" = Table.RenameColumns(#"Reordered columns", {{"CityName", "city"}, {"RegionName", "region"}})
 				in
 				  #"Renamed columns 1"
 

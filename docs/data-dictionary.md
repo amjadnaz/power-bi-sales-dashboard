@@ -66,7 +66,7 @@ One row per city.
 |---|---|---|
 | `geo_key` | Whole number | Row number made in Power Query. Key. |
 | `city` | Text | City. |
-| `Region` | Text | Region of the city. |
+| `region` | Text | Region of the city. |
 
 ## `dim_campaign`
 
