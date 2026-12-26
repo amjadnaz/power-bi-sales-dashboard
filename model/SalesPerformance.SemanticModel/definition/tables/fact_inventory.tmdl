@@ -1,0 +1,47 @@
+table fact_inventory
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column units
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				  Source = inventory,
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"2025-01", Int64.Type}, {"2025-02", Int64.Type}, {"2025-03", Int64.Type}, {"2025-04", Int64.Type}, {"2025-05", Int64.Type}, {"2025-06", Int64.Type}, {"2025-07", Int64.Type}, {"2025-08", Int64.Type}, {"2025-09", Int64.Type}, {"2025-10", Int64.Type}, {"2025-11", Int64.Type}, {"2025-12", Int64.Type}}, "en-GB"),
+				  #"Unpivoted only selected columns" = Table.Unpivot(#"Changed column type", {"2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"}, "Attribute", "Value"),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Unpivoted only selected columns", {{"Attribute", type date}}),
+				  #"Merged queries" = Table.NestedJoin(#"Changed column type 1", {"ProductName"}, dim_products, {"product_name"}, "dim_products", JoinKind.LeftOuter),
+				  #"Expanded dim_products" = Table.ExpandTableColumn(#"Merged queries", "dim_products", {"product_key"}, {"product_key"}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Expanded dim_products", {"ProductName", "product_key", "Attribute", "Value"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Reordered columns", {"ProductName"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Removed columns", {{"Attribute", "month"}, {"Value", "units"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table

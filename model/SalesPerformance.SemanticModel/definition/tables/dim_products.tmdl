@@ -1,0 +1,83 @@
+table dim_products
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_supplier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		queryGroup: 02_dimensions
+		source =
+				let
+				  Source = products,
+				  #"Removed columns" = Table.RemoveColumns(Source, {"ProductDescription", "source_id", "hash_key"}),
+				  #"Merged queries" = Table.NestedJoin(#"Removed columns", {"SubcategoryName"}, subcategories, {"subcategory"}, "subcategories", JoinKind.LeftOuter),
+				  #"Expanded subcategories" = Table.ExpandTableColumn(#"Merged queries", "subcategories", {"category"}, {"category"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Expanded subcategories", {{"SubcategoryName", "subcategory"}}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Renamed columns", {"ProductCode", "ProductName", "Brand", "subcategory", "category", "UnitPrice", "PrimarySupplier"}),
+				  #"Added index" = Table.AddIndexColumn(#"Reordered columns", "Index", 0, 1, Int64.Type),
+				  #"Reordered columns 1" = Table.ReorderColumns(#"Added index", {"Index", "ProductCode", "ProductName", "Brand", "subcategory", "category", "UnitPrice", "PrimarySupplier"}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Reordered columns 1", {{"Index", "product_key"}, {"ProductCode", "product_code"}, {"ProductName", "product_name"}, {"Brand", "brand"}, {"UnitPrice", "unit_price"}, {"PrimarySupplier", "primary_supplier"}}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Renamed columns 1", {"product_key"}),
+				  #"Added index 1" = Table.AddIndexColumn(#"Removed columns 1", "Index", 1, 1, Int64.Type),
+				  #"Reordered columns 2" = Table.ReorderColumns(#"Added index 1", {"Index", "product_code", "product_name", "brand", "subcategory", "category", "unit_price", "primary_supplier"}),
+				  #"Renamed columns 2" = Table.RenameColumns(#"Reordered columns 2", {{"Index", "product_key"}})
+				in
+				  #"Renamed columns 2"
+
+	annotation PBI_ResultType = Table

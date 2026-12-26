@@ -1,0 +1,3947 @@
+{
+  "source_checks": {
+    "orders_where_region_differs_from_customer_address": 0,
+    "orders_where_city_differs_from_customer_address": 0,
+    "orders_where_region_differs_from_ship_to_city": 73,
+    "lines_where_line_total_is_not_quantity_x_price": 0,
+    "orders_where_order_total_differs_from_lines": 0,
+    "invoices_where_amount_differs_from_order": 0,
+    "duplicate_order_ids": 0,
+    "duplicate_customer_names_on_master": 0,
+    "latest_order_date": "2026-12-26",
+    "latest_delivery_date": "2026-12-17",
+    "latest_payment_date": "2026-12-31",
+    "days_stuck_measured_to": "2026-12-31",
+    "products_not_in_product_list": [
+      "Legacy Widget X9",
+      "Old Model A0",
+      "Retired Cable Z1"
+    ],
+    "listed_products_never_sold": [
+      "DO NOT USE",
+      "Decor M008",
+      "Fitness M009"
+    ]
+  },
+  "all": {
+    "overview": {
+      "total_sales": 652917.29,
+      "target": 685000,
+      "sales_over_target": 0.953164,
+      "variance_to_target": -32082.71,
+      "profit": 239631.73,
+      "margin": 0.367017,
+      "margin_if_discount_were_deducted": 0.333177,
+      "orders": 97,
+      "average_order_value": 6731.106082,
+      "months_over_target_count": 1,
+      "months_over_target": [
+        "2026-06"
+      ],
+      "by_month": [
+        {
+          "month": "2025-01",
+          "sales": 20493.96,
+          "target": 22000,
+          "sales_over_target": 0.931544,
+          "variance": -1506.04,
+          "over_target": false,
+          "running_sales_in_year": 20493.96,
+          "running_target_in_year": 22000
+        },
+        {
+          "month": "2025-02",
+          "sales": 30035.25,
+          "target": 32000,
+          "sales_over_target": 0.938602,
+          "variance": -1964.75,
+          "over_target": false,
+          "running_sales_in_year": 50529.21,
+          "running_target_in_year": 54000
+        },
+        {
+          "month": "2025-03",
+          "sales": 38840.06,
+          "target": 41000,
+          "sales_over_target": 0.947319,
+          "variance": -2159.94,
+          "over_target": false,
+          "running_sales_in_year": 89369.27,
+          "running_target_in_year": 95000
+        },
+        {
+          "month": "2025-04",
+          "sales": 47073.49,
+          "target": 49000,
+          "sales_over_target": 0.960683,
+          "variance": -1926.51,
+          "over_target": false,
+          "running_sales_in_year": 136442.76,
+          "running_target_in_year": 144000
+        },
+        {
+          "month": "2025-05",
+          "sales": 18705.31,
+          "target": 20000,
+          "sales_over_target": 0.935265,
+          "variance": -1294.69,
+          "over_target": false,
+          "running_sales_in_year": 155148.07,
+          "running_target_in_year": 164000
+        },
+        {
+          "month": "2025-06",
+          "sales": 12716.23,
+          "target": 13000,
+          "sales_over_target": 0.978172,
+          "variance": -283.77,
+          "over_target": false,
+          "running_sales_in_year": 167864.3,
+          "running_target_in_year": 177000
+        },
+        {
+          "month": "2025-07",
+          "sales": 22915.12,
+          "target": 24000,
+          "sales_over_target": 0.954797,
+          "variance": -1084.88,
+          "over_target": false,
+          "running_sales_in_year": 190779.42,
+          "running_target_in_year": 201000
+        },
+        {
+          "month": "2025-08",
+          "sales": 45437.85,
+          "target": 48000,
+          "sales_over_target": 0.946622,
+          "variance": -2562.15,
+          "over_target": false,
+          "running_sales_in_year": 236217.27,
+          "running_target_in_year": 249000
+        },
+        {
+          "month": "2025-09",
+          "sales": 7556.28,
+          "target": 8000,
+          "sales_over_target": 0.944535,
+          "variance": -443.72,
+          "over_target": false,
+          "running_sales_in_year": 243773.55,
+          "running_target_in_year": 257000
+        },
+        {
+          "month": "2025-10",
+          "sales": 16036.8,
+          "target": 17000,
+          "sales_over_target": 0.943341,
+          "variance": -963.2,
+          "over_target": false,
+          "running_sales_in_year": 259810.35,
+          "running_target_in_year": 274000
+        },
+        {
+          "month": "2025-11",
+          "sales": 29060.04,
+          "target": 31000,
+          "sales_over_target": 0.937421,
+          "variance": -1939.96,
+          "over_target": false,
+          "running_sales_in_year": 288870.39,
+          "running_target_in_year": 305000
+        },
+        {
+          "month": "2025-12",
+          "sales": 43332.68,
+          "target": 45000,
+          "sales_over_target": 0.962948,
+          "variance": -1667.32,
+          "over_target": false,
+          "running_sales_in_year": 332203.07,
+          "running_target_in_year": 350000
+        },
+        {
+          "month": "2026-01",
+          "sales": 17664.33,
+          "target": 19000,
+          "sales_over_target": 0.929702,
+          "variance": -1335.67,
+          "over_target": false,
+          "running_sales_in_year": 17664.33,
+          "running_target_in_year": 19000
+        },
+        {
+          "month": "2026-02",
+          "sales": 36087.94,
+          "target": 38000,
+          "sales_over_target": 0.949683,
+          "variance": -1912.06,
+          "over_target": false,
+          "running_sales_in_year": 53752.27,
+          "running_target_in_year": 57000
+        },
+        {
+          "month": "2026-03",
+          "sales": 6742.06,
+          "target": 7000,
+          "sales_over_target": 0.963151,
+          "variance": -257.94,
+          "over_target": false,
+          "running_sales_in_year": 60494.33,
+          "running_target_in_year": 64000
+        },
+        {
+          "month": "2026-04",
+          "sales": 28074.88,
+          "target": 29000,
+          "sales_over_target": 0.968099,
+          "variance": -925.12,
+          "over_target": false,
+          "running_sales_in_year": 88569.21,
+          "running_target_in_year": 93000
+        },
+        {
+          "month": "2026-05",
+          "sales": 32734.04,
+          "target": 34000,
+          "sales_over_target": 0.962766,
+          "variance": -1265.96,
+          "over_target": false,
+          "running_sales_in_year": 121303.25,
+          "running_target_in_year": 127000
+        },
+        {
+          "month": "2026-06",
+          "sales": 6132.94,
+          "target": 6000,
+          "sales_over_target": 1.022157,
+          "variance": 132.94,
+          "over_target": true,
+          "running_sales_in_year": 127436.19,
+          "running_target_in_year": 133000
+        },
+        {
+          "month": "2026-07",
+          "sales": 44633.82,
+          "target": 47000,
+          "sales_over_target": 0.949656,
+          "variance": -2366.18,
+          "over_target": false,
+          "running_sales_in_year": 172070.01,
+          "running_target_in_year": 180000
+        },
+        {
+          "month": "2026-08",
+          "sales": 21200.92,
+          "target": 22000,
+          "sales_over_target": 0.963678,
+          "variance": -799.08,
+          "over_target": false,
+          "running_sales_in_year": 193270.93,
+          "running_target_in_year": 202000
+        },
+        {
+          "month": "2026-09",
+          "sales": 28645.27,
+          "target": 30000,
+          "sales_over_target": 0.954842,
+          "variance": -1354.73,
+          "over_target": false,
+          "running_sales_in_year": 221916.2,
+          "running_target_in_year": 232000
+        },
+        {
+          "month": "2026-10",
+          "sales": 38456.45,
+          "target": 40000,
+          "sales_over_target": 0.961411,
+          "variance": -1543.55,
+          "over_target": false,
+          "running_sales_in_year": 260372.65,
+          "running_target_in_year": 272000
+        },
+        {
+          "month": "2026-11",
+          "sales": 19190.09,
+          "target": 20000,
+          "sales_over_target": 0.959504,
+          "variance": -809.91,
+          "over_target": false,
+          "running_sales_in_year": 279562.74,
+          "running_target_in_year": 292000
+        },
+        {
+          "month": "2026-12",
+          "sales": 41151.48,
+          "target": 43000,
+          "sales_over_target": 0.957011,
+          "variance": -1848.52,
+          "over_target": false,
+          "running_sales_in_year": 320714.22,
+          "running_target_in_year": 335000
+        }
+      ],
+      "by_category": [
+        {
+          "name": "Electronics",
+          "sales": 171624.74,
+          "profit": 61405.05,
+          "margin": 0.357787,
+          "share_of_sales": 0.262858
+        },
+        {
+          "name": "Apparel",
+          "sales": 113415.41,
+          "profit": 43144.66,
+          "margin": 0.380413,
+          "share_of_sales": 0.173706
+        },
+        {
+          "name": "Sports",
+          "sales": 106286.39,
+          "profit": 38417.37,
+          "margin": 0.361451,
+          "share_of_sales": 0.162787
+        },
+        {
+          "name": "Home",
+          "sales": 102470.42,
+          "profit": 36166.72,
+          "margin": 0.352948,
+          "share_of_sales": 0.156942
+        },
+        {
+          "name": "Beauty",
+          "sales": 86355.36,
+          "profit": 33127.71,
+          "margin": 0.383621,
+          "share_of_sales": 0.132261
+        },
+        {
+          "name": "Industrial",
+          "sales": 72077.47,
+          "profit": 27117.41,
+          "margin": 0.376226,
+          "share_of_sales": 0.110393
+        },
+        {
+          "name": "(Blank)",
+          "sales": 687.5,
+          "profit": 252.81,
+          "margin": 0.367724,
+          "share_of_sales": 0.001053
+        }
+      ]
+    },
+    "customers": {
+      "customers_who_bought": 49,
+      "customers_on_master_including_test": 61,
+      "no_orders_in_period_including_test": 12,
+      "no_orders_in_period_excluding_test": 11,
+      "no_orders_ever_including_test": 12,
+      "no_orders_ever_excluding_test": 11,
+      "no_orders_in_period_names": [
+        "Apex Holdings",
+        "Apex Trading",
+        "Atlas Group",
+        "Atlas Industries",
+        "Cascade Industries",
+        "Evergreen Distribution",
+        "Fusion Group",
+        "Keystone Logistics",
+        "Meridian Retail",
+        "Quantum Logistics",
+        "Summit Group",
+        "TEST ACCOUNT"
+      ],
+      "top5_share": 0.275884,
+      "top5_sales": 180129.2,
+      "top10_customers": [
+        {
+          "name": "Cascade Commerce",
+          "sales": 44662.34,
+          "profit": 16213.22,
+          "margin": 0.363018,
+          "share_of_sales": 0.068404
+        },
+        {
+          "name": "Summit Commerce",
+          "sales": 40462.21,
+          "profit": 14881.44,
+          "margin": 0.367786,
+          "share_of_sales": 0.061971
+        },
+        {
+          "name": "Keystone Commerce",
+          "sales": 33916.87,
+          "profit": 12841.57,
+          "margin": 0.378619,
+          "share_of_sales": 0.051947
+        },
+        {
+          "name": "Cascade Retail",
+          "sales": 31668.53,
+          "profit": 12195.8,
+          "margin": 0.385108,
+          "share_of_sales": 0.048503
+        },
+        {
+          "name": "Vanguard Holdings",
+          "sales": 29419.25,
+          "profit": 10427.92,
+          "margin": 0.354459,
+          "share_of_sales": 0.045058
+        },
+        {
+          "name": "Pioneer Holdings",
+          "sales": 29174.52,
+          "profit": 10455.91,
+          "margin": 0.358392,
+          "share_of_sales": 0.044683
+        },
+        {
+          "name": "Pinnacle Commerce",
+          "sales": 23034.68,
+          "profit": 8358.04,
+          "margin": 0.362846,
+          "share_of_sales": 0.03528
+        },
+        {
+          "name": "Evergreen Partners",
+          "sales": 22066.19,
+          "profit": 6704.66,
+          "margin": 0.303843,
+          "share_of_sales": 0.033796
+        },
+        {
+          "name": "Meridian Partners",
+          "sales": 21997.55,
+          "profit": 9142.28,
+          "margin": 0.415604,
+          "share_of_sales": 0.033691
+        },
+        {
+          "name": "Catalyst Industries",
+          "sales": 21889.46,
+          "profit": 8224.27,
+          "margin": 0.375718,
+          "share_of_sales": 0.033526
+        }
+      ],
+      "by_region": [
+        {
+          "name": "Europe",
+          "sales": 205684.6,
+          "profit": 75187.76,
+          "margin": 0.365549,
+          "share_of_sales": 0.315024
+        },
+        {
+          "name": "Asia Pacific",
+          "sales": 154122.26,
+          "profit": 57491.0,
+          "margin": 0.373022,
+          "share_of_sales": 0.236052
+        },
+        {
+          "name": "Middle East",
+          "sales": 127421.55,
+          "profit": 47162.2,
+          "margin": 0.370127,
+          "share_of_sales": 0.195157
+        },
+        {
+          "name": "North America",
+          "sales": 108995.98,
+          "profit": 38603.79,
+          "margin": 0.354176,
+          "share_of_sales": 0.166937
+        },
+        {
+          "name": "Latin America",
+          "sales": 56692.9,
+          "profit": 21186.98,
+          "margin": 0.373715,
+          "share_of_sales": 0.08683
+        }
+      ],
+      "by_channel": [
+        {
+          "name": 10,
+          "sales": 193164.71,
+          "profit": 70361.09,
+          "margin": 0.364254,
+          "share_of_sales": 0.295849
+        },
+        {
+          "name": 20,
+          "sales": 156121.33,
+          "profit": 57497.71,
+          "margin": 0.368289,
+          "share_of_sales": 0.239113
+        },
+        {
+          "name": 30,
+          "sales": 154078.26,
+          "profit": 56845.8,
+          "margin": 0.368941,
+          "share_of_sales": 0.235984
+        },
+        {
+          "name": 40,
+          "sales": 149552.99,
+          "profit": 54927.13,
+          "margin": 0.367275,
+          "share_of_sales": 0.229053
+        }
+      ],
+      "by_product": [
+        {
+          "name": "Team M047",
+          "sales": 45217.2,
+          "profit": 17117.96,
+          "margin": 0.378572,
+          "share_of_sales": 0.069254,
+          "category": "Sports"
+        },
+        {
+          "name": "Phones M036",
+          "sales": 32966.62,
+          "profit": 11447.35,
+          "margin": 0.347241,
+          "share_of_sales": 0.050491,
+          "category": "Electronics"
+        },
+        {
+          "name": "Decor M026",
+          "sales": 32314.68,
+          "profit": 11022.88,
+          "margin": 0.341111,
+          "share_of_sales": 0.049493,
+          "category": "Home"
+        },
+        {
+          "name": "Audio M002",
+          "sales": 28541.92,
+          "profit": 9937.81,
+          "margin": 0.348183,
+          "share_of_sales": 0.043714,
+          "category": "Electronics"
+        },
+        {
+          "name": "Phones M018",
+          "sales": 26832.86,
+          "profit": 9878.35,
+          "margin": 0.368144,
+          "share_of_sales": 0.041097,
+          "category": "Electronics"
+        },
+        {
+          "name": "Womens M058",
+          "sales": 24919.02,
+          "profit": 9291.26,
+          "margin": 0.372858,
+          "share_of_sales": 0.038166,
+          "category": "Apparel"
+        },
+        {
+          "name": "Fitness M027",
+          "sales": 23935.45,
+          "profit": 8226.97,
+          "margin": 0.343715,
+          "share_of_sales": 0.036659,
+          "category": "Sports"
+        },
+        {
+          "name": "Phones M054",
+          "sales": 22930.95,
+          "profit": 8170.01,
+          "margin": 0.356287,
+          "share_of_sales": 0.035121,
+          "category": "Electronics"
+        },
+        {
+          "name": "Skincare M012",
+          "sales": 22173.0,
+          "profit": 8842.55,
+          "margin": 0.398798,
+          "share_of_sales": 0.03396,
+          "category": "Beauty"
+        },
+        {
+          "name": "Audio M020",
+          "sales": 21824.1,
+          "profit": 8133.11,
+          "margin": 0.372666,
+          "share_of_sales": 0.033426,
+          "category": "Electronics"
+        },
+        {
+          "name": "Kids M059",
+          "sales": 20443.57,
+          "profit": 7432.24,
+          "margin": 0.363549,
+          "share_of_sales": 0.031311,
+          "category": "Apparel"
+        },
+        {
+          "name": "Kitchen M024",
+          "sales": 20229.6,
+          "profit": 6783.68,
+          "margin": 0.335334,
+          "share_of_sales": 0.030983,
+          "category": "Home"
+        },
+        {
+          "name": "Tools M051",
+          "sales": 17960.32,
+          "profit": 6927.61,
+          "margin": 0.385718,
+          "share_of_sales": 0.027508,
+          "category": "Industrial"
+        },
+        {
+          "name": "Audio M038",
+          "sales": 17177.0,
+          "profit": 5531.03,
+          "margin": 0.322002,
+          "share_of_sales": 0.026308,
+          "category": "Electronics"
+        },
+        {
+          "name": "Mens M039",
+          "sales": 15261.96,
+          "profit": 5058.23,
+          "margin": 0.331427,
+          "share_of_sales": 0.023375,
+          "category": "Apparel"
+        },
+        {
+          "name": "Outdoor M010",
+          "sales": 15173.78,
+          "profit": 5390.66,
+          "margin": 0.355262,
+          "share_of_sales": 0.02324,
+          "category": "Sports"
+        },
+        {
+          "name": "Womens M004",
+          "sales": 15103.88,
+          "profit": 6000.34,
+          "margin": 0.397271,
+          "share_of_sales": 0.023133,
+          "category": "Apparel"
+        },
+        {
+          "name": "Furniture M025",
+          "sales": 14189.76,
+          "profit": 5202.98,
+          "margin": 0.366671,
+          "share_of_sales": 0.021733,
+          "category": "Home"
+        },
+        {
+          "name": "Fasteners M035",
+          "sales": 13786.8,
+          "profit": 4797.79,
+          "margin": 0.347999,
+          "share_of_sales": 0.021116,
+          "category": "Industrial"
+        },
+        {
+          "name": "Furniture M043",
+          "sales": 13207.8,
+          "profit": 4640.31,
+          "margin": 0.351331,
+          "share_of_sales": 0.020229,
+          "category": "Home"
+        },
+        {
+          "name": "Fragrance M050",
+          "sales": 11620.06,
+          "profit": 3834.56,
+          "margin": 0.329995,
+          "share_of_sales": 0.017797,
+          "category": "Beauty"
+        },
+        {
+          "name": "Safety M016",
+          "sales": 10962.24,
+          "profit": 4009.89,
+          "margin": 0.365791,
+          "share_of_sales": 0.01679,
+          "category": "Industrial"
+        },
+        {
+          "name": "Fragrance M032",
+          "sales": 10872.48,
+          "profit": 3316.07,
+          "margin": 0.304997,
+          "share_of_sales": 0.016652,
+          "category": "Beauty"
+        },
+        {
+          "name": "Skincare M048",
+          "sales": 10709.88,
+          "profit": 4377.33,
+          "margin": 0.408719,
+          "share_of_sales": 0.016403,
+          "category": "Beauty"
+        },
+        {
+          "name": "Mens M021",
+          "sales": 10700.69,
+          "profit": 4156.8,
+          "margin": 0.388461,
+          "share_of_sales": 0.016389,
+          "category": "Apparel"
+        },
+        {
+          "name": "Kids M023",
+          "sales": 10510.56,
+          "profit": 4729.68,
+          "margin": 0.449993,
+          "share_of_sales": 0.016098,
+          "category": "Apparel"
+        },
+        {
+          "name": "Makeup M049",
+          "sales": 9376.0,
+          "profit": 3928.5,
+          "margin": 0.418995,
+          "share_of_sales": 0.01436,
+          "category": "Beauty"
+        },
+        {
+          "name": "Laptops M037",
+          "sales": 8596.8,
+          "profit": 3157.79,
+          "margin": 0.367322,
+          "share_of_sales": 0.013167,
+          "category": "Electronics"
+        },
+        {
+          "name": "Makeup M013",
+          "sales": 8433.84,
+          "profit": 3710.82,
+          "margin": 0.439992,
+          "share_of_sales": 0.012917,
+          "category": "Beauty"
+        },
+        {
+          "name": "Decor M044",
+          "sales": 8384.32,
+          "profit": 3293.9,
+          "margin": 0.392864,
+          "share_of_sales": 0.012841,
+          "category": "Home"
+        },
+        {
+          "name": "Fitness M045",
+          "sales": 8193.83,
+          "profit": 2665.46,
+          "margin": 0.325301,
+          "share_of_sales": 0.01255,
+          "category": "Sports"
+        },
+        {
+          "name": "Fasteners M017",
+          "sales": 7633.8,
+          "profit": 3197.68,
+          "margin": 0.418884,
+          "share_of_sales": 0.011692,
+          "category": "Industrial"
+        },
+        {
+          "name": "Outdoor M046",
+          "sales": 7533.81,
+          "profit": 2921.46,
+          "margin": 0.38778,
+          "share_of_sales": 0.011539,
+          "category": "Sports"
+        },
+        {
+          "name": "Tools M015",
+          "sales": 6997.21,
+          "profit": 2792.52,
+          "margin": 0.39909,
+          "share_of_sales": 0.010717,
+          "category": "Industrial"
+        },
+        {
+          "name": "Tools M033",
+          "sales": 6868.75,
+          "profit": 2464.57,
+          "margin": 0.358809,
+          "share_of_sales": 0.01052,
+          "category": "Industrial"
+        },
+        {
+          "name": "Kitchen M006",
+          "sales": 6433.06,
+          "profit": 2080.6,
+          "margin": 0.323423,
+          "share_of_sales": 0.009853,
+          "category": "Home"
+        },
+        {
+          "name": "Womens M040",
+          "sales": 6388.56,
+          "profit": 2874.89,
+          "margin": 0.450006,
+          "share_of_sales": 0.009785,
+          "category": "Apparel"
+        },
+        {
+          "name": "Makeup M031",
+          "sales": 5553.45,
+          "profit": 2153.51,
+          "margin": 0.387779,
+          "share_of_sales": 0.008506,
+          "category": "Beauty"
+        },
+        {
+          "name": "Laptops M019",
+          "sales": 4864.72,
+          "profit": 2189.11,
+          "margin": 0.449997,
+          "share_of_sales": 0.007451,
+          "category": "Electronics"
+        },
+        {
+          "name": "Safety M034",
+          "sales": 4578.35,
+          "profit": 1589.36,
+          "margin": 0.347147,
+          "share_of_sales": 0.007012,
+          "category": "Industrial"
+        },
+        {
+          "name": "Fragrance M014",
+          "sales": 4291.65,
+          "profit": 1715.07,
+          "margin": 0.39963,
+          "share_of_sales": 0.006573,
+          "category": "Beauty"
+        },
+        {
+          "name": "Laptops M055",
+          "sales": 3910.85,
+          "profit": 1520.64,
+          "margin": 0.388826,
+          "share_of_sales": 0.00599,
+          "category": "Electronics"
+        },
+        {
+          "name": "Womens M022",
+          "sales": 3860.23,
+          "profit": 1420.2,
+          "margin": 0.367906,
+          "share_of_sales": 0.005912,
+          "category": "Apparel"
+        },
+        {
+          "name": "Furniture M007",
+          "sales": 3832.8,
+          "profit": 1584.2,
+          "margin": 0.413327,
+          "share_of_sales": 0.00587,
+          "category": "Home"
+        },
+        {
+          "name": "Skincare M030",
+          "sales": 3325.0,
+          "profit": 1249.3,
+          "margin": 0.375729,
+          "share_of_sales": 0.005093,
+          "category": "Beauty"
+        },
+        {
+          "name": "Laptops M001",
+          "sales": 3092.6,
+          "profit": 1100.07,
+          "margin": 0.35571,
+          "share_of_sales": 0.004737,
+          "category": "Electronics"
+        },
+        {
+          "name": "Mens M057",
+          "sales": 3030.64,
+          "profit": 1000.08,
+          "margin": 0.32999,
+          "share_of_sales": 0.004642,
+          "category": "Apparel"
+        },
+        {
+          "name": "Team M011",
+          "sales": 2220.24,
+          "profit": 806.1,
+          "margin": 0.363069,
+          "share_of_sales": 0.0034,
+          "category": "Sports"
+        },
+        {
+          "name": "Team M029",
+          "sales": 2133.12,
+          "profit": 618.6,
+          "margin": 0.289998,
+          "share_of_sales": 0.003267,
+          "category": "Sports"
+        },
+        {
+          "name": "Fasteners M053",
+          "sales": 2091.6,
+          "profit": 920.29,
+          "margin": 0.439993,
+          "share_of_sales": 0.003203,
+          "category": "Industrial"
+        },
+        {
+          "name": "Kitchen M042",
+          "sales": 2032.8,
+          "profit": 860.51,
+          "margin": 0.423313,
+          "share_of_sales": 0.003113,
+          "category": "Home"
+        },
+        {
+          "name": "Outdoor M028",
+          "sales": 1878.96,
+          "profit": 670.16,
+          "margin": 0.356665,
+          "share_of_sales": 0.002878,
+          "category": "Sports"
+        },
+        {
+          "name": "Kitchen M060",
+          "sales": 1845.6,
+          "profit": 697.66,
+          "margin": 0.378013,
+          "share_of_sales": 0.002827,
+          "category": "Home"
+        },
+        {
+          "name": "Kids M041",
+          "sales": 1588.44,
+          "profit": 587.72,
+          "margin": 0.369998,
+          "share_of_sales": 0.002433,
+          "category": "Apparel"
+        },
+        {
+          "name": "Safety M052",
+          "sales": 1198.4,
+          "profit": 417.7,
+          "margin": 0.348548,
+          "share_of_sales": 0.001835,
+          "category": "Industrial"
+        },
+        {
+          "name": "Audio M056",
+          "sales": 886.32,
+          "profit": 339.78,
+          "margin": 0.38336,
+          "share_of_sales": 0.001357,
+          "category": "Electronics"
+        },
+        {
+          "name": "Mens M003",
+          "sales": 825.1,
+          "profit": 272.28,
+          "margin": 0.329996,
+          "share_of_sales": 0.001264,
+          "category": "Apparel"
+        },
+        {
+          "name": "Kids M005",
+          "sales": 782.76,
+          "profit": 320.94,
+          "margin": 0.410011,
+          "share_of_sales": 0.001199,
+          "category": "Apparel"
+        },
+        {
+          "name": "Old Model A0",
+          "sales": 410.0,
+          "profit": 151.7,
+          "margin": 0.37,
+          "share_of_sales": 0.000628,
+          "category": null
+        },
+        {
+          "name": "Legacy Widget X9",
+          "sales": 258.0,
+          "profit": 95.46,
+          "margin": 0.37,
+          "share_of_sales": 0.000395,
+          "category": null
+        },
+        {
+          "name": "Retired Cable Z1",
+          "sales": 19.5,
+          "profit": 5.65,
+          "margin": 0.289744,
+          "share_of_sales": 3e-05,
+          "category": null
+        }
+      ],
+      "lowest_margin_among_top10_products": {
+        "name": "Decor M026",
+        "sales": 32314.68,
+        "profit": 11022.88,
+        "margin": 0.341111,
+        "share_of_sales": 0.049493,
+        "category": "Home"
+      },
+      "discount_value": 33134.0205,
+      "lines_with_discount": 121,
+      "lines": 243,
+      "sales_on_discounted_lines": 331660.84
+    },
+    "order_to_cash": {
+      "stages": {
+        "order_to_first_shipment": {
+          "average_days": 2.533333,
+          "orders": 90
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 5.873418,
+          "orders": 79
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.582278,
+          "orders": 79
+        },
+        "invoice_to_last_payment": {
+          "average_days": 20.753623,
+          "orders": 69
+        },
+        "order_to_last_payment": {
+          "average_days": 31.84058,
+          "orders": 69
+        }
+      },
+      "stages_fully_paid_orders_only": {
+        "order_to_first_shipment": {
+          "average_days": 2.652174,
+          "orders": 69
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 5.84058,
+          "orders": 69
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.594203,
+          "orders": 69
+        },
+        "invoice_to_last_payment": {
+          "average_days": 20.753623,
+          "orders": 69
+        },
+        "order_to_last_payment": {
+          "average_days": 31.84058,
+          "orders": 69
+        }
+      },
+      "order_to_last_payment_by_order_month": [
+        {
+          "order_month": "2025-01",
+          "average_days": 29.333333,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-02",
+          "average_days": 27.5,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-03",
+          "average_days": 27.0,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-04",
+          "average_days": 52.333333,
+          "orders": 3,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-05",
+          "average_days": 32.0,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-06",
+          "average_days": 41.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-07",
+          "average_days": 30.333333,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-08",
+          "average_days": 28.666667,
+          "orders": 3,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-09",
+          "average_days": 51.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-10",
+          "average_days": 34.0,
+          "orders": 2,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-11",
+          "average_days": 31.0,
+          "orders": 2,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-12",
+          "average_days": 26.75,
+          "orders": 4,
+          "orders_placed": 7
+        },
+        {
+          "order_month": "2026-01",
+          "average_days": 31.333333,
+          "orders": 3,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-02",
+          "average_days": 37.2,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-03",
+          "average_days": null,
+          "orders": 0,
+          "orders_placed": 1
+        },
+        {
+          "order_month": "2026-04",
+          "average_days": 24.75,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-05",
+          "average_days": 26.5,
+          "orders": 2,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-06",
+          "average_days": 42.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2026-07",
+          "average_days": 36.0,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-08",
+          "average_days": 31.4,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-09",
+          "average_days": 33.166667,
+          "orders": 6,
+          "orders_placed": 7
+        },
+        {
+          "order_month": "2026-10",
+          "average_days": 35.0,
+          "orders": 2,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2026-11",
+          "average_days": 14.0,
+          "orders": 2,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-12",
+          "average_days": 19.0,
+          "orders": 1,
+          "orders_placed": 5
+        }
+      ],
+      "orders_not_shipped": 7,
+      "orders_shipped_no_delivery_date": 11,
+      "orders_delivered_no_invoice": 0,
+      "orders_invoiced_no_payment": 10,
+      "orders_complete": 69,
+      "orders_partly_delivered": 0,
+      "orders_part_paid": 0,
+      "unpaid_invoiced_value": 73193.06,
+      "sales_of_all_stuck_orders": 212414.55,
+      "orders_overpaid": 5,
+      "overpaid_value": 18631.5,
+      "stuck_orders_count": 28,
+      "stuck_orders": [
+        {
+          "order": "ORD00081",
+          "customer": "Momentum Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-01-01",
+          "value": 5255.28,
+          "days_to_latest_delivery_or_payment": 729,
+          "days_to_latest_order": 724
+        },
+        {
+          "order": "ORD00070",
+          "customer": "Cascade Retail",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-02-07",
+          "value": 18911.31,
+          "days_to_latest_delivery_or_payment": 692,
+          "days_to_latest_order": 687
+        },
+        {
+          "order": "ORD00007",
+          "customer": "Pioneer Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-03-23",
+          "value": 11223.66,
+          "days_to_latest_delivery_or_payment": 648,
+          "days_to_latest_order": 643
+        },
+        {
+          "order": "ORD00005",
+          "customer": "Momentum Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-04-12",
+          "value": 8071.84,
+          "days_to_latest_delivery_or_payment": 628,
+          "days_to_latest_order": 623
+        },
+        {
+          "order": "ORD00054",
+          "customer": "Horizon Supply",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-04-23",
+          "value": 12095.11,
+          "days_to_latest_delivery_or_payment": 617,
+          "days_to_latest_order": 612
+        },
+        {
+          "order": "ORD00043",
+          "customer": "Summit Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-05-25",
+          "value": 3410.34,
+          "days_to_latest_delivery_or_payment": 585,
+          "days_to_latest_order": 580
+        },
+        {
+          "order": "ORD00077",
+          "customer": "Cascade Partners",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-06-13",
+          "value": 10190.13,
+          "days_to_latest_delivery_or_payment": 566,
+          "days_to_latest_order": 561
+        },
+        {
+          "order": "ORD00026",
+          "customer": "Orbit Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-07-10",
+          "value": 4781.84,
+          "days_to_latest_delivery_or_payment": 539,
+          "days_to_latest_order": 534
+        },
+        {
+          "order": "ORD00086",
+          "customer": "Keystone Commerce",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-08-07",
+          "value": 8689.24,
+          "days_to_latest_delivery_or_payment": 511,
+          "days_to_latest_order": 506
+        },
+        {
+          "order": "ORD00089",
+          "customer": "Vanguard Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-08-19",
+          "value": 4568.37,
+          "days_to_latest_delivery_or_payment": 499,
+          "days_to_latest_order": 494
+        },
+        {
+          "order": "ORD00066",
+          "customer": "Summit Retail",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-09-03",
+          "value": 3181.2,
+          "days_to_latest_delivery_or_payment": 484,
+          "days_to_latest_order": 479
+        },
+        {
+          "order": "ORD00061",
+          "customer": "Summit Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-10-13",
+          "value": 2909.98,
+          "days_to_latest_delivery_or_payment": 444,
+          "days_to_latest_order": 439
+        },
+        {
+          "order": "ORD00035",
+          "customer": "Momentum Group",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-10-18",
+          "value": 727.47,
+          "days_to_latest_delivery_or_payment": 439,
+          "days_to_latest_order": 434
+        },
+        {
+          "order": "ORD00052",
+          "customer": "Keystone Distribution",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-02",
+          "value": 2510.9,
+          "days_to_latest_delivery_or_payment": 394,
+          "days_to_latest_order": 389
+        },
+        {
+          "order": "ORD00073",
+          "customer": "Orbit Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-12",
+          "value": 9219.63,
+          "days_to_latest_delivery_or_payment": 384,
+          "days_to_latest_order": 379
+        },
+        {
+          "order": "ORD00010",
+          "customer": "Beacon Group",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-28",
+          "value": 6702.64,
+          "days_to_latest_delivery_or_payment": 368,
+          "days_to_latest_order": 363
+        },
+        {
+          "order": "ORD00003",
+          "customer": "Horizon Logistics",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-03-24",
+          "value": 6742.06,
+          "days_to_latest_delivery_or_payment": 282,
+          "days_to_latest_order": 277
+        },
+        {
+          "order": "ORD00033",
+          "customer": "Cascade Commerce",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-04-06",
+          "value": 5818.72,
+          "days_to_latest_delivery_or_payment": 269,
+          "days_to_latest_order": 264
+        },
+        {
+          "order": "ORD00018",
+          "customer": "Apex Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-05-24",
+          "value": 9988.67,
+          "days_to_latest_delivery_or_payment": 221,
+          "days_to_latest_order": 216
+        },
+        {
+          "order": "ORD00053",
+          "customer": "Horizon Logistics",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-06-06",
+          "value": 3556.39,
+          "days_to_latest_delivery_or_payment": 208,
+          "days_to_latest_order": 203
+        },
+        {
+          "order": "ORD00037",
+          "customer": "Pioneer Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-09-12",
+          "value": 6030.75,
+          "days_to_latest_delivery_or_payment": 110,
+          "days_to_latest_order": 105
+        },
+        {
+          "order": "ORD00039",
+          "customer": "Keystone Partners",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-10-05",
+          "value": 17770.86,
+          "days_to_latest_delivery_or_payment": 87,
+          "days_to_latest_order": 82
+        },
+        {
+          "order": "ORD00022",
+          "customer": "Catalyst Partners",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-10-15",
+          "value": 7450.5,
+          "days_to_latest_delivery_or_payment": 77,
+          "days_to_latest_order": 72
+        },
+        {
+          "order": "ORD00090",
+          "customer": "Pinnacle Distribution",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-11-04",
+          "value": 14459.97,
+          "days_to_latest_delivery_or_payment": 57,
+          "days_to_latest_order": 52
+        },
+        {
+          "order": "ORD00093",
+          "customer": "Zenith Group",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-12-03",
+          "value": 6589.78,
+          "days_to_latest_delivery_or_payment": 28,
+          "days_to_latest_order": 23
+        },
+        {
+          "order": "ORD00095",
+          "customer": "Pinnacle Commerce",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-12-18",
+          "value": 8847.15,
+          "days_to_latest_delivery_or_payment": 13,
+          "days_to_latest_order": 8
+        },
+        {
+          "order": "ORD00096",
+          "customer": "Cascade Retail",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-12-21",
+          "value": 2466.33,
+          "days_to_latest_delivery_or_payment": 10,
+          "days_to_latest_order": 5
+        },
+        {
+          "order": "ORD00097",
+          "customer": "Meridian Group",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-12-26",
+          "value": 10244.43,
+          "days_to_latest_delivery_or_payment": 5,
+          "days_to_latest_order": 0
+        }
+      ]
+    },
+    "campaigns": {
+      "overall": {
+        "spend": 78840.65,
+        "budget": 81000,
+        "budget_used": 0.973341,
+        "clicks": 223744,
+        "impressions": 7019888,
+        "cost_per_click": 0.35237,
+        "click_rate": 0.031873,
+        "over_budget": false
+      },
+      "per_campaign": [
+        {
+          "campaign": "Spring Launch",
+          "channel": "Email",
+          "start": "2025-03-01",
+          "spend": 7625.36,
+          "budget": 8000,
+          "budget_used": 0.95317,
+          "clicks": 45218,
+          "impressions": 1536876,
+          "cost_per_click": 0.168635,
+          "click_rate": 0.029422,
+          "over_budget": false
+        },
+        {
+          "campaign": "Summer Sale",
+          "channel": "Social",
+          "start": "2025-06-15",
+          "spend": 14607.66,
+          "budget": 15000,
+          "budget_used": 0.973844,
+          "clicks": 45435,
+          "impressions": 1577966,
+          "cost_per_click": 0.321507,
+          "click_rate": 0.028793,
+          "over_budget": false
+        },
+        {
+          "campaign": "Back to School",
+          "channel": "Display",
+          "start": "2025-08-20",
+          "spend": 9209.84,
+          "budget": 9000,
+          "budget_used": 1.023316,
+          "clicks": 38767,
+          "impressions": 924288,
+          "cost_per_click": 0.237569,
+          "click_rate": 0.041943,
+          "over_budget": true
+        },
+        {
+          "campaign": "Black Friday",
+          "channel": "Paid Search",
+          "start": "2025-11-25",
+          "spend": 28065.3,
+          "budget": 30000,
+          "budget_used": 0.93551,
+          "clicks": 15286,
+          "impressions": 367355,
+          "cost_per_click": 1.836013,
+          "click_rate": 0.041611,
+          "over_budget": false
+        },
+        {
+          "campaign": "New Year Clearance",
+          "channel": "Email",
+          "start": "2026-01-02",
+          "spend": 7188.62,
+          "budget": 7000,
+          "budget_used": 1.026946,
+          "clicks": 25633,
+          "impressions": 878066,
+          "cost_per_click": 0.280444,
+          "click_rate": 0.029193,
+          "over_budget": true
+        },
+        {
+          "campaign": "Spring Launch 2026",
+          "channel": "Social",
+          "start": "2026-03-01",
+          "spend": 12143.87,
+          "budget": 12000,
+          "budget_used": 1.011989,
+          "clicks": 53405,
+          "impressions": 1735337,
+          "cost_per_click": 0.227392,
+          "click_rate": 0.030775,
+          "over_budget": true
+        }
+      ],
+      "spend_by_month": {
+        "2025-03": 7625.36,
+        "2025-06": 7472.64,
+        "2025-07": 7135.02,
+        "2025-08": 4934.9,
+        "2025-09": 4274.94,
+        "2025-11": 28065.3,
+        "2026-01": 7188.62,
+        "2026-03": 12143.87
+      },
+      "campaigns_over_own_budget": [
+        "Back to School",
+        "New Year Clearance",
+        "Spring Launch 2026"
+      ]
+    }
+  },
+  "2025": {
+    "overview": {
+      "total_sales": 332203.07,
+      "target": 350000,
+      "sales_over_target": 0.949152,
+      "variance_to_target": -17796.93,
+      "profit": 119804.76,
+      "margin": 0.360637,
+      "margin_if_discount_were_deducted": 0.328099,
+      "orders": 49,
+      "average_order_value": 6779.65449,
+      "months_over_target_count": 0,
+      "months_over_target": [],
+      "by_month": [
+        {
+          "month": "2025-01",
+          "sales": 20493.96,
+          "target": 22000,
+          "sales_over_target": 0.931544,
+          "variance": -1506.04,
+          "over_target": false,
+          "running_sales_in_year": 20493.96,
+          "running_target_in_year": 22000
+        },
+        {
+          "month": "2025-02",
+          "sales": 30035.25,
+          "target": 32000,
+          "sales_over_target": 0.938602,
+          "variance": -1964.75,
+          "over_target": false,
+          "running_sales_in_year": 50529.21,
+          "running_target_in_year": 54000
+        },
+        {
+          "month": "2025-03",
+          "sales": 38840.06,
+          "target": 41000,
+          "sales_over_target": 0.947319,
+          "variance": -2159.94,
+          "over_target": false,
+          "running_sales_in_year": 89369.27,
+          "running_target_in_year": 95000
+        },
+        {
+          "month": "2025-04",
+          "sales": 47073.49,
+          "target": 49000,
+          "sales_over_target": 0.960683,
+          "variance": -1926.51,
+          "over_target": false,
+          "running_sales_in_year": 136442.76,
+          "running_target_in_year": 144000
+        },
+        {
+          "month": "2025-05",
+          "sales": 18705.31,
+          "target": 20000,
+          "sales_over_target": 0.935265,
+          "variance": -1294.69,
+          "over_target": false,
+          "running_sales_in_year": 155148.07,
+          "running_target_in_year": 164000
+        },
+        {
+          "month": "2025-06",
+          "sales": 12716.23,
+          "target": 13000,
+          "sales_over_target": 0.978172,
+          "variance": -283.77,
+          "over_target": false,
+          "running_sales_in_year": 167864.3,
+          "running_target_in_year": 177000
+        },
+        {
+          "month": "2025-07",
+          "sales": 22915.12,
+          "target": 24000,
+          "sales_over_target": 0.954797,
+          "variance": -1084.88,
+          "over_target": false,
+          "running_sales_in_year": 190779.42,
+          "running_target_in_year": 201000
+        },
+        {
+          "month": "2025-08",
+          "sales": 45437.85,
+          "target": 48000,
+          "sales_over_target": 0.946622,
+          "variance": -2562.15,
+          "over_target": false,
+          "running_sales_in_year": 236217.27,
+          "running_target_in_year": 249000
+        },
+        {
+          "month": "2025-09",
+          "sales": 7556.28,
+          "target": 8000,
+          "sales_over_target": 0.944535,
+          "variance": -443.72,
+          "over_target": false,
+          "running_sales_in_year": 243773.55,
+          "running_target_in_year": 257000
+        },
+        {
+          "month": "2025-10",
+          "sales": 16036.8,
+          "target": 17000,
+          "sales_over_target": 0.943341,
+          "variance": -963.2,
+          "over_target": false,
+          "running_sales_in_year": 259810.35,
+          "running_target_in_year": 274000
+        },
+        {
+          "month": "2025-11",
+          "sales": 29060.04,
+          "target": 31000,
+          "sales_over_target": 0.937421,
+          "variance": -1939.96,
+          "over_target": false,
+          "running_sales_in_year": 288870.39,
+          "running_target_in_year": 305000
+        },
+        {
+          "month": "2025-12",
+          "sales": 43332.68,
+          "target": 45000,
+          "sales_over_target": 0.962948,
+          "variance": -1667.32,
+          "over_target": false,
+          "running_sales_in_year": 332203.07,
+          "running_target_in_year": 350000
+        }
+      ],
+      "by_category": [
+        {
+          "name": "Electronics",
+          "sales": 96463.23,
+          "profit": 33960.37,
+          "margin": 0.352055,
+          "share_of_sales": 0.290374
+        },
+        {
+          "name": "Sports",
+          "sales": 63077.97,
+          "profit": 23126.39,
+          "margin": 0.366632,
+          "share_of_sales": 0.189878
+        },
+        {
+          "name": "Apparel",
+          "sales": 56148.94,
+          "profit": 21492.55,
+          "margin": 0.382777,
+          "share_of_sales": 0.16902
+        },
+        {
+          "name": "Home",
+          "sales": 48199.06,
+          "profit": 15929.31,
+          "margin": 0.33049,
+          "share_of_sales": 0.145089
+        },
+        {
+          "name": "Beauty",
+          "sales": 35946.11,
+          "profit": 13062.03,
+          "margin": 0.363378,
+          "share_of_sales": 0.108205
+        },
+        {
+          "name": "Industrial",
+          "sales": 32367.76,
+          "profit": 12234.11,
+          "margin": 0.377972,
+          "share_of_sales": 0.097434
+        }
+      ]
+    },
+    "customers": {
+      "customers_who_bought": 36,
+      "customers_on_master_including_test": 61,
+      "no_orders_in_period_including_test": 25,
+      "no_orders_in_period_excluding_test": 24,
+      "no_orders_ever_including_test": 12,
+      "no_orders_ever_excluding_test": 11,
+      "no_orders_in_period_names": [
+        "Apex Commerce",
+        "Apex Group",
+        "Apex Holdings",
+        "Apex Trading",
+        "Atlas Group",
+        "Atlas Industries",
+        "Cascade Group",
+        "Cascade Industries",
+        "Catalyst Partners",
+        "Evergreen Distribution",
+        "Fusion Group",
+        "Horizon Logistics",
+        "Keystone Logistics",
+        "Keystone Partners",
+        "Meridian Group",
+        "Meridian Partners",
+        "Meridian Retail",
+        "Meridian Supply",
+        "Pinnacle Distribution",
+        "Pinnacle Trading",
+        "Quantum Logistics",
+        "Summit Group",
+        "TEST ACCOUNT",
+        "Vertex Distribution",
+        "Zenith Group"
+      ],
+      "top5_share": 0.382097,
+      "top5_sales": 126933.76,
+      "top10_customers": [
+        {
+          "name": "Summit Commerce",
+          "sales": 35557.61,
+          "profit": 13455.69,
+          "margin": 0.378419,
+          "share_of_sales": 0.107036
+        },
+        {
+          "name": "Cascade Retail",
+          "sales": 29202.2,
+          "profit": 11173.64,
+          "margin": 0.38263,
+          "share_of_sales": 0.087905
+        },
+        {
+          "name": "Cascade Commerce",
+          "sales": 22405.56,
+          "profit": 7070.94,
+          "margin": 0.315589,
+          "share_of_sales": 0.067445
+        },
+        {
+          "name": "Evergreen Partners",
+          "sales": 22066.19,
+          "profit": 6704.66,
+          "margin": 0.303843,
+          "share_of_sales": 0.066424
+        },
+        {
+          "name": "Momentum Holdings",
+          "sales": 17702.2,
+          "profit": 6201.75,
+          "margin": 0.350338,
+          "share_of_sales": 0.053287
+        },
+        {
+          "name": "Vanguard Holdings",
+          "sales": 17011.11,
+          "profit": 5972.65,
+          "margin": 0.351103,
+          "share_of_sales": 0.051207
+        },
+        {
+          "name": "Orbit Holdings",
+          "sales": 14001.47,
+          "profit": 4724.85,
+          "margin": 0.337454,
+          "share_of_sales": 0.042147
+        },
+        {
+          "name": "Catalyst Industries",
+          "sales": 13570.42,
+          "profit": 5286.64,
+          "margin": 0.389571,
+          "share_of_sales": 0.04085
+        },
+        {
+          "name": "Horizon Supply",
+          "sales": 12095.11,
+          "profit": 4063.12,
+          "margin": 0.335931,
+          "share_of_sales": 0.036409
+        },
+        {
+          "name": "Atlas Holdings",
+          "sales": 12057.09,
+          "profit": 4458.17,
+          "margin": 0.369755,
+          "share_of_sales": 0.036294
+        }
+      ],
+      "by_region": [
+        {
+          "name": "Europe",
+          "sales": 114242.29,
+          "profit": 38801.97,
+          "margin": 0.339646,
+          "share_of_sales": 0.343893
+        },
+        {
+          "name": "Middle East",
+          "sales": 106564.41,
+          "profit": 40117.42,
+          "margin": 0.376462,
+          "share_of_sales": 0.320781
+        },
+        {
+          "name": "Asia Pacific",
+          "sales": 47402.75,
+          "profit": 18030.25,
+          "margin": 0.380363,
+          "share_of_sales": 0.142692
+        },
+        {
+          "name": "North America",
+          "sales": 40611.93,
+          "profit": 14280.48,
+          "margin": 0.351633,
+          "share_of_sales": 0.12225
+        },
+        {
+          "name": "Latin America",
+          "sales": 23381.69,
+          "profit": 8574.64,
+          "margin": 0.366725,
+          "share_of_sales": 0.070384
+        }
+      ],
+      "by_channel": [
+        {
+          "name": 10,
+          "sales": 103703.88,
+          "profit": 37685.37,
+          "margin": 0.363394,
+          "share_of_sales": 0.31217
+        },
+        {
+          "name": 40,
+          "sales": 97443.56,
+          "profit": 35324.64,
+          "margin": 0.362514,
+          "share_of_sales": 0.293325
+        },
+        {
+          "name": 20,
+          "sales": 73072.65,
+          "profit": 26840.37,
+          "margin": 0.367311,
+          "share_of_sales": 0.219964
+        },
+        {
+          "name": 30,
+          "sales": 57982.98,
+          "profit": 19954.38,
+          "margin": 0.344142,
+          "share_of_sales": 0.174541
+        }
+      ],
+      "by_product": [
+        {
+          "name": "Team M047",
+          "sales": 26484.36,
+          "profit": 9954.2,
+          "margin": 0.375852,
+          "share_of_sales": 0.079723,
+          "category": "Sports"
+        },
+        {
+          "name": "Audio M020",
+          "sales": 18914.22,
+          "profit": 7056.47,
+          "margin": 0.373078,
+          "share_of_sales": 0.056936,
+          "category": "Electronics"
+        },
+        {
+          "name": "Kitchen M024",
+          "sales": 16858.0,
+          "profit": 5536.18,
+          "margin": 0.328401,
+          "share_of_sales": 0.050746,
+          "category": "Home"
+        },
+        {
+          "name": "Phones M036",
+          "sales": 15346.53,
+          "profit": 5473.58,
+          "margin": 0.356666,
+          "share_of_sales": 0.046196,
+          "category": "Electronics"
+        },
+        {
+          "name": "Audio M038",
+          "sales": 14600.45,
+          "profit": 4474.64,
+          "margin": 0.306473,
+          "share_of_sales": 0.04395,
+          "category": "Electronics"
+        },
+        {
+          "name": "Decor M026",
+          "sales": 14362.08,
+          "profit": 4452.24,
+          "margin": 0.31,
+          "share_of_sales": 0.043233,
+          "category": "Home"
+        },
+        {
+          "name": "Outdoor M010",
+          "sales": 13576.54,
+          "profit": 4799.68,
+          "margin": 0.353527,
+          "share_of_sales": 0.040868,
+          "category": "Sports"
+        },
+        {
+          "name": "Phones M018",
+          "sales": 13104.42,
+          "profit": 4898.61,
+          "margin": 0.373814,
+          "share_of_sales": 0.039447,
+          "category": "Electronics"
+        },
+        {
+          "name": "Audio M002",
+          "sales": 12973.6,
+          "profit": 4073.77,
+          "margin": 0.314005,
+          "share_of_sales": 0.039053,
+          "category": "Electronics"
+        },
+        {
+          "name": "Phones M054",
+          "sales": 11793.06,
+          "profit": 4101.38,
+          "margin": 0.347779,
+          "share_of_sales": 0.0355,
+          "category": "Electronics"
+        },
+        {
+          "name": "Mens M039",
+          "sales": 10901.4,
+          "profit": 3161.4,
+          "margin": 0.289999,
+          "share_of_sales": 0.032815,
+          "category": "Apparel"
+        },
+        {
+          "name": "Kids M023",
+          "sales": 10510.56,
+          "profit": 4729.68,
+          "margin": 0.449993,
+          "share_of_sales": 0.031639,
+          "category": "Apparel"
+        },
+        {
+          "name": "Fitness M027",
+          "sales": 10258.05,
+          "profit": 3467.26,
+          "margin": 0.338004,
+          "share_of_sales": 0.030879,
+          "category": "Sports"
+        },
+        {
+          "name": "Skincare M012",
+          "sales": 8869.2,
+          "profit": 3281.6,
+          "margin": 0.37,
+          "share_of_sales": 0.026698,
+          "category": "Beauty"
+        },
+        {
+          "name": "Fragrance M050",
+          "sales": 8588.74,
+          "profit": 2591.72,
+          "margin": 0.301758,
+          "share_of_sales": 0.025854,
+          "category": "Beauty"
+        },
+        {
+          "name": "Womens M058",
+          "sales": 8306.34,
+          "profit": 3405.64,
+          "margin": 0.410005,
+          "share_of_sales": 0.025004,
+          "category": "Apparel"
+        },
+        {
+          "name": "Furniture M025",
+          "sales": 8277.36,
+          "profit": 3157.23,
+          "margin": 0.38143,
+          "share_of_sales": 0.024917,
+          "category": "Home"
+        },
+        {
+          "name": "Kids M059",
+          "sales": 7913.64,
+          "profit": 3139.04,
+          "margin": 0.396662,
+          "share_of_sales": 0.023822,
+          "category": "Apparel"
+        },
+        {
+          "name": "Outdoor M046",
+          "sales": 7533.81,
+          "profit": 2921.46,
+          "margin": 0.38778,
+          "share_of_sales": 0.022678,
+          "category": "Sports"
+        },
+        {
+          "name": "Tools M015",
+          "sales": 6997.21,
+          "profit": 2792.52,
+          "margin": 0.39909,
+          "share_of_sales": 0.021063,
+          "category": "Industrial"
+        },
+        {
+          "name": "Womens M040",
+          "sales": 6388.56,
+          "profit": 2874.89,
+          "margin": 0.450006,
+          "share_of_sales": 0.019231,
+          "category": "Apparel"
+        },
+        {
+          "name": "Tools M051",
+          "sales": 5772.96,
+          "profit": 2366.91,
+          "margin": 0.409999,
+          "share_of_sales": 0.017378,
+          "category": "Industrial"
+        },
+        {
+          "name": "Mens M021",
+          "sales": 5761.91,
+          "profit": 2131.92,
+          "margin": 0.370002,
+          "share_of_sales": 0.017345,
+          "category": "Apparel"
+        },
+        {
+          "name": "Makeup M049",
+          "sales": 5391.2,
+          "profit": 2294.76,
+          "margin": 0.425649,
+          "share_of_sales": 0.016229,
+          "category": "Beauty"
+        },
+        {
+          "name": "Tools M033",
+          "sales": 4945.5,
+          "profit": 1862.85,
+          "margin": 0.376676,
+          "share_of_sales": 0.014887,
+          "category": "Industrial"
+        },
+        {
+          "name": "Fragrance M032",
+          "sales": 4756.71,
+          "profit": 1542.53,
+          "margin": 0.324285,
+          "share_of_sales": 0.014319,
+          "category": "Beauty"
+        },
+        {
+          "name": "Fasteners M017",
+          "sales": 4241.0,
+          "profit": 1806.64,
+          "margin": 0.425994,
+          "share_of_sales": 0.012766,
+          "category": "Industrial"
+        },
+        {
+          "name": "Womens M004",
+          "sales": 4119.24,
+          "profit": 1194.6,
+          "margin": 0.290005,
+          "share_of_sales": 0.0124,
+          "category": "Apparel"
+        },
+        {
+          "name": "Safety M034",
+          "sales": 3924.3,
+          "profit": 1295.04,
+          "margin": 0.330005,
+          "share_of_sales": 0.011813,
+          "category": "Industrial"
+        },
+        {
+          "name": "Kitchen M006",
+          "sales": 3902.02,
+          "profit": 1190.54,
+          "margin": 0.305109,
+          "share_of_sales": 0.011746,
+          "category": "Home"
+        },
+        {
+          "name": "Laptops M037",
+          "sales": 3629.76,
+          "profit": 1388.82,
+          "margin": 0.38262,
+          "share_of_sales": 0.010926,
+          "category": "Electronics"
+        },
+        {
+          "name": "Skincare M048",
+          "sales": 3454.8,
+          "profit": 1513.24,
+          "margin": 0.438011,
+          "share_of_sales": 0.0104,
+          "category": "Beauty"
+        },
+        {
+          "name": "Fasteners M035",
+          "sales": 3446.7,
+          "profit": 1137.4,
+          "margin": 0.329997,
+          "share_of_sales": 0.010375,
+          "category": "Industrial"
+        },
+        {
+          "name": "Fitness M045",
+          "sales": 3373.93,
+          "profit": 1267.66,
+          "margin": 0.375722,
+          "share_of_sales": 0.010156,
+          "category": "Sports"
+        },
+        {
+          "name": "Decor M044",
+          "sales": 2994.4,
+          "profit": 868.4,
+          "margin": 0.290008,
+          "share_of_sales": 0.009014,
+          "category": "Home"
+        },
+        {
+          "name": "Safety M016",
+          "sales": 2307.84,
+          "profit": 669.28,
+          "margin": 0.290003,
+          "share_of_sales": 0.006947,
+          "category": "Industrial"
+        },
+        {
+          "name": "Laptops M001",
+          "sales": 2209.0,
+          "profit": 773.15,
+          "margin": 0.35,
+          "share_of_sales": 0.00665,
+          "category": "Electronics"
+        },
+        {
+          "name": "Makeup M013",
+          "sales": 2108.46,
+          "profit": 864.48,
+          "margin": 0.410005,
+          "share_of_sales": 0.006347,
+          "category": "Beauty"
+        },
+        {
+          "name": "Laptops M019",
+          "sales": 2084.88,
+          "profit": 938.19,
+          "margin": 0.449997,
+          "share_of_sales": 0.006276,
+          "category": "Electronics"
+        },
+        {
+          "name": "Laptops M055",
+          "sales": 1610.35,
+          "profit": 724.64,
+          "margin": 0.449989,
+          "share_of_sales": 0.004847,
+          "category": "Electronics"
+        },
+        {
+          "name": "Fragrance M014",
+          "sales": 1589.5,
+          "profit": 600.82,
+          "margin": 0.377993,
+          "share_of_sales": 0.004785,
+          "category": "Beauty"
+        },
+        {
+          "name": "Womens M022",
+          "sales": 1422.19,
+          "profit": 583.1,
+          "margin": 0.410001,
+          "share_of_sales": 0.004281,
+          "category": "Apparel"
+        },
+        {
+          "name": "Team M011",
+          "sales": 1224.96,
+          "profit": 459.33,
+          "margin": 0.374976,
+          "share_of_sales": 0.003687,
+          "category": "Sports"
+        },
+        {
+          "name": "Skincare M030",
+          "sales": 1187.5,
+          "profit": 372.88,
+          "margin": 0.314004,
+          "share_of_sales": 0.003575,
+          "category": "Beauty"
+        },
+        {
+          "name": "Furniture M007",
+          "sales": 958.2,
+          "profit": 367.31,
+          "margin": 0.383333,
+          "share_of_sales": 0.002884,
+          "category": "Home"
+        },
+        {
+          "name": "Kitchen M042",
+          "sales": 847.0,
+          "profit": 357.41,
+          "margin": 0.421972,
+          "share_of_sales": 0.00255,
+          "category": "Home"
+        },
+        {
+          "name": "Mens M003",
+          "sales": 825.1,
+          "profit": 272.28,
+          "margin": 0.329996,
+          "share_of_sales": 0.002484,
+          "category": "Apparel"
+        },
+        {
+          "name": "Outdoor M028",
+          "sales": 626.32,
+          "profit": 256.8,
+          "margin": 0.410014,
+          "share_of_sales": 0.001885,
+          "category": "Sports"
+        },
+        {
+          "name": "Safety M052",
+          "sales": 470.8,
+          "profit": 206.73,
+          "margin": 0.439104,
+          "share_of_sales": 0.001417,
+          "category": "Industrial"
+        },
+        {
+          "name": "Fasteners M053",
+          "sales": 261.45,
+          "profit": 96.74,
+          "margin": 0.370013,
+          "share_of_sales": 0.000787,
+          "category": "Industrial"
+        },
+        {
+          "name": "Audio M056",
+          "sales": 196.96,
+          "profit": 57.12,
+          "margin": 0.290008,
+          "share_of_sales": 0.000593,
+          "category": "Electronics"
+        }
+      ],
+      "lowest_margin_among_top10_products": {
+        "name": "Audio M038",
+        "sales": 14600.45,
+        "profit": 4474.64,
+        "margin": 0.306473,
+        "share_of_sales": 0.04395,
+        "category": "Electronics"
+      },
+      "discount_value": 16087.7795,
+      "lines_with_discount": 58,
+      "lines": 117,
+      "sales_on_discounted_lines": 165306.76
+    },
+    "order_to_cash": {
+      "stages": {
+        "order_to_first_shipment": {
+          "average_days": 2.717391,
+          "orders": 46
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 5.717949,
+          "orders": 39
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.461538,
+          "orders": 39
+        },
+        "invoice_to_last_payment": {
+          "average_days": 21.454545,
+          "orders": 33
+        },
+        "order_to_last_payment": {
+          "average_days": 32.424242,
+          "orders": 33
+        }
+      },
+      "stages_fully_paid_orders_only": {
+        "order_to_first_shipment": {
+          "average_days": 2.878788,
+          "orders": 33
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 5.666667,
+          "orders": 33
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.424242,
+          "orders": 33
+        },
+        "invoice_to_last_payment": {
+          "average_days": 21.454545,
+          "orders": 33
+        },
+        "order_to_last_payment": {
+          "average_days": 32.424242,
+          "orders": 33
+        }
+      },
+      "order_to_last_payment_by_order_month": [
+        {
+          "order_month": "2025-01",
+          "average_days": 29.333333,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-02",
+          "average_days": 27.5,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-03",
+          "average_days": 27.0,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-04",
+          "average_days": 52.333333,
+          "orders": 3,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-05",
+          "average_days": 32.0,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-06",
+          "average_days": 41.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-07",
+          "average_days": 30.333333,
+          "orders": 3,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-08",
+          "average_days": 28.666667,
+          "orders": 3,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2025-09",
+          "average_days": 51.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-10",
+          "average_days": 34.0,
+          "orders": 2,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2025-11",
+          "average_days": 31.0,
+          "orders": 2,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2025-12",
+          "average_days": 26.75,
+          "orders": 4,
+          "orders_placed": 7
+        }
+      ],
+      "orders_not_shipped": 3,
+      "orders_shipped_no_delivery_date": 7,
+      "orders_delivered_no_invoice": 0,
+      "orders_invoiced_no_payment": 6,
+      "orders_complete": 33,
+      "orders_partly_delivered": 0,
+      "orders_part_paid": 0,
+      "unpaid_invoiced_value": 43327.23,
+      "sales_of_all_stuck_orders": 112448.94,
+      "orders_overpaid": 3,
+      "overpaid_value": 10791.42,
+      "stuck_orders_count": 16,
+      "stuck_orders": [
+        {
+          "order": "ORD00081",
+          "customer": "Momentum Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-01-01",
+          "value": 5255.28,
+          "days_to_latest_delivery_or_payment": 729,
+          "days_to_latest_order": 724
+        },
+        {
+          "order": "ORD00070",
+          "customer": "Cascade Retail",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-02-07",
+          "value": 18911.31,
+          "days_to_latest_delivery_or_payment": 692,
+          "days_to_latest_order": 687
+        },
+        {
+          "order": "ORD00007",
+          "customer": "Pioneer Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-03-23",
+          "value": 11223.66,
+          "days_to_latest_delivery_or_payment": 648,
+          "days_to_latest_order": 643
+        },
+        {
+          "order": "ORD00005",
+          "customer": "Momentum Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-04-12",
+          "value": 8071.84,
+          "days_to_latest_delivery_or_payment": 628,
+          "days_to_latest_order": 623
+        },
+        {
+          "order": "ORD00054",
+          "customer": "Horizon Supply",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-04-23",
+          "value": 12095.11,
+          "days_to_latest_delivery_or_payment": 617,
+          "days_to_latest_order": 612
+        },
+        {
+          "order": "ORD00043",
+          "customer": "Summit Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-05-25",
+          "value": 3410.34,
+          "days_to_latest_delivery_or_payment": 585,
+          "days_to_latest_order": 580
+        },
+        {
+          "order": "ORD00077",
+          "customer": "Cascade Partners",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-06-13",
+          "value": 10190.13,
+          "days_to_latest_delivery_or_payment": 566,
+          "days_to_latest_order": 561
+        },
+        {
+          "order": "ORD00026",
+          "customer": "Orbit Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-07-10",
+          "value": 4781.84,
+          "days_to_latest_delivery_or_payment": 539,
+          "days_to_latest_order": 534
+        },
+        {
+          "order": "ORD00086",
+          "customer": "Keystone Commerce",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-08-07",
+          "value": 8689.24,
+          "days_to_latest_delivery_or_payment": 511,
+          "days_to_latest_order": 506
+        },
+        {
+          "order": "ORD00089",
+          "customer": "Vanguard Holdings",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-08-19",
+          "value": 4568.37,
+          "days_to_latest_delivery_or_payment": 499,
+          "days_to_latest_order": 494
+        },
+        {
+          "order": "ORD00066",
+          "customer": "Summit Retail",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2025-09-03",
+          "value": 3181.2,
+          "days_to_latest_delivery_or_payment": 484,
+          "days_to_latest_order": 479
+        },
+        {
+          "order": "ORD00061",
+          "customer": "Summit Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2025-10-13",
+          "value": 2909.98,
+          "days_to_latest_delivery_or_payment": 444,
+          "days_to_latest_order": 439
+        },
+        {
+          "order": "ORD00035",
+          "customer": "Momentum Group",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-10-18",
+          "value": 727.47,
+          "days_to_latest_delivery_or_payment": 439,
+          "days_to_latest_order": 434
+        },
+        {
+          "order": "ORD00052",
+          "customer": "Keystone Distribution",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-02",
+          "value": 2510.9,
+          "days_to_latest_delivery_or_payment": 394,
+          "days_to_latest_order": 389
+        },
+        {
+          "order": "ORD00073",
+          "customer": "Orbit Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-12",
+          "value": 9219.63,
+          "days_to_latest_delivery_or_payment": 384,
+          "days_to_latest_order": 379
+        },
+        {
+          "order": "ORD00010",
+          "customer": "Beacon Group",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2025-12-28",
+          "value": 6702.64,
+          "days_to_latest_delivery_or_payment": 368,
+          "days_to_latest_order": 363
+        }
+      ]
+    },
+    "campaigns": {
+      "overall": {
+        "spend": 59508.16,
+        "budget": 62000,
+        "budget_used": 0.959809,
+        "clicks": 144706,
+        "impressions": 4406485,
+        "cost_per_click": 0.411235,
+        "click_rate": 0.032839,
+        "over_budget": false
+      },
+      "per_campaign": [
+        {
+          "campaign": "Spring Launch",
+          "channel": "Email",
+          "start": "2025-03-01",
+          "spend": 7625.36,
+          "budget": 8000,
+          "budget_used": 0.95317,
+          "clicks": 45218,
+          "impressions": 1536876,
+          "cost_per_click": 0.168635,
+          "click_rate": 0.029422,
+          "over_budget": false
+        },
+        {
+          "campaign": "Summer Sale",
+          "channel": "Social",
+          "start": "2025-06-15",
+          "spend": 14607.66,
+          "budget": 15000,
+          "budget_used": 0.973844,
+          "clicks": 45435,
+          "impressions": 1577966,
+          "cost_per_click": 0.321507,
+          "click_rate": 0.028793,
+          "over_budget": false
+        },
+        {
+          "campaign": "Back to School",
+          "channel": "Display",
+          "start": "2025-08-20",
+          "spend": 9209.84,
+          "budget": 9000,
+          "budget_used": 1.023316,
+          "clicks": 38767,
+          "impressions": 924288,
+          "cost_per_click": 0.237569,
+          "click_rate": 0.041943,
+          "over_budget": true
+        },
+        {
+          "campaign": "Black Friday",
+          "channel": "Paid Search",
+          "start": "2025-11-25",
+          "spend": 28065.3,
+          "budget": 30000,
+          "budget_used": 0.93551,
+          "clicks": 15286,
+          "impressions": 367355,
+          "cost_per_click": 1.836013,
+          "click_rate": 0.041611,
+          "over_budget": false
+        }
+      ],
+      "spend_by_month": {
+        "2025-03": 7625.36,
+        "2025-06": 7472.64,
+        "2025-07": 7135.02,
+        "2025-08": 4934.9,
+        "2025-09": 4274.94,
+        "2025-11": 28065.3
+      },
+      "campaigns_over_own_budget": [
+        "Back to School"
+      ]
+    }
+  },
+  "2026": {
+    "overview": {
+      "total_sales": 320714.22,
+      "target": 335000,
+      "sales_over_target": 0.957356,
+      "variance_to_target": -14285.78,
+      "profit": 119826.97,
+      "margin": 0.373625,
+      "margin_if_discount_were_deducted": 0.338464,
+      "orders": 48,
+      "average_order_value": 6681.54625,
+      "months_over_target_count": 1,
+      "months_over_target": [
+        "2026-06"
+      ],
+      "by_month": [
+        {
+          "month": "2026-01",
+          "sales": 17664.33,
+          "target": 19000,
+          "sales_over_target": 0.929702,
+          "variance": -1335.67,
+          "over_target": false,
+          "running_sales_in_year": 17664.33,
+          "running_target_in_year": 19000
+        },
+        {
+          "month": "2026-02",
+          "sales": 36087.94,
+          "target": 38000,
+          "sales_over_target": 0.949683,
+          "variance": -1912.06,
+          "over_target": false,
+          "running_sales_in_year": 53752.27,
+          "running_target_in_year": 57000
+        },
+        {
+          "month": "2026-03",
+          "sales": 6742.06,
+          "target": 7000,
+          "sales_over_target": 0.963151,
+          "variance": -257.94,
+          "over_target": false,
+          "running_sales_in_year": 60494.33,
+          "running_target_in_year": 64000
+        },
+        {
+          "month": "2026-04",
+          "sales": 28074.88,
+          "target": 29000,
+          "sales_over_target": 0.968099,
+          "variance": -925.12,
+          "over_target": false,
+          "running_sales_in_year": 88569.21,
+          "running_target_in_year": 93000
+        },
+        {
+          "month": "2026-05",
+          "sales": 32734.04,
+          "target": 34000,
+          "sales_over_target": 0.962766,
+          "variance": -1265.96,
+          "over_target": false,
+          "running_sales_in_year": 121303.25,
+          "running_target_in_year": 127000
+        },
+        {
+          "month": "2026-06",
+          "sales": 6132.94,
+          "target": 6000,
+          "sales_over_target": 1.022157,
+          "variance": 132.94,
+          "over_target": true,
+          "running_sales_in_year": 127436.19,
+          "running_target_in_year": 133000
+        },
+        {
+          "month": "2026-07",
+          "sales": 44633.82,
+          "target": 47000,
+          "sales_over_target": 0.949656,
+          "variance": -2366.18,
+          "over_target": false,
+          "running_sales_in_year": 172070.01,
+          "running_target_in_year": 180000
+        },
+        {
+          "month": "2026-08",
+          "sales": 21200.92,
+          "target": 22000,
+          "sales_over_target": 0.963678,
+          "variance": -799.08,
+          "over_target": false,
+          "running_sales_in_year": 193270.93,
+          "running_target_in_year": 202000
+        },
+        {
+          "month": "2026-09",
+          "sales": 28645.27,
+          "target": 30000,
+          "sales_over_target": 0.954842,
+          "variance": -1354.73,
+          "over_target": false,
+          "running_sales_in_year": 221916.2,
+          "running_target_in_year": 232000
+        },
+        {
+          "month": "2026-10",
+          "sales": 38456.45,
+          "target": 40000,
+          "sales_over_target": 0.961411,
+          "variance": -1543.55,
+          "over_target": false,
+          "running_sales_in_year": 260372.65,
+          "running_target_in_year": 272000
+        },
+        {
+          "month": "2026-11",
+          "sales": 19190.09,
+          "target": 20000,
+          "sales_over_target": 0.959504,
+          "variance": -809.91,
+          "over_target": false,
+          "running_sales_in_year": 279562.74,
+          "running_target_in_year": 292000
+        },
+        {
+          "month": "2026-12",
+          "sales": 41151.48,
+          "target": 43000,
+          "sales_over_target": 0.957011,
+          "variance": -1848.52,
+          "over_target": false,
+          "running_sales_in_year": 320714.22,
+          "running_target_in_year": 335000
+        }
+      ],
+      "by_category": [
+        {
+          "name": "Electronics",
+          "sales": 75161.51,
+          "profit": 27444.68,
+          "margin": 0.365143,
+          "share_of_sales": 0.234357
+        },
+        {
+          "name": "Apparel",
+          "sales": 57266.47,
+          "profit": 21652.11,
+          "margin": 0.378094,
+          "share_of_sales": 0.178559
+        },
+        {
+          "name": "Home",
+          "sales": 54271.36,
+          "profit": 20237.41,
+          "margin": 0.372893,
+          "share_of_sales": 0.16922
+        },
+        {
+          "name": "Beauty",
+          "sales": 50409.25,
+          "profit": 20065.68,
+          "margin": 0.398056,
+          "share_of_sales": 0.157178
+        },
+        {
+          "name": "Sports",
+          "sales": 43208.42,
+          "profit": 15290.98,
+          "margin": 0.353889,
+          "share_of_sales": 0.134726
+        },
+        {
+          "name": "Industrial",
+          "sales": 39709.71,
+          "profit": 14883.3,
+          "margin": 0.374803,
+          "share_of_sales": 0.123816
+        },
+        {
+          "name": "(Blank)",
+          "sales": 687.5,
+          "profit": 252.81,
+          "margin": 0.367724,
+          "share_of_sales": 0.002144
+        }
+      ]
+    },
+    "customers": {
+      "customers_who_bought": 32,
+      "customers_on_master_including_test": 61,
+      "no_orders_in_period_including_test": 29,
+      "no_orders_in_period_excluding_test": 28,
+      "no_orders_ever_including_test": 12,
+      "no_orders_ever_excluding_test": 11,
+      "no_orders_in_period_names": [
+        "Apex Holdings",
+        "Apex Trading",
+        "Atlas Group",
+        "Atlas Holdings",
+        "Atlas Industries",
+        "Beacon Group",
+        "Cascade Industries",
+        "Cascade Partners",
+        "Catalyst Distribution",
+        "Evergreen Distribution",
+        "Evergreen Partners",
+        "Fusion Group",
+        "Keystone Distribution",
+        "Keystone Logistics",
+        "Meridian Commerce",
+        "Meridian Retail",
+        "Momentum Holdings",
+        "Nova Retail",
+        "Orbit Holdings",
+        "Quantum Logistics",
+        "Summit Group",
+        "Summit Partners",
+        "Summit Retail",
+        "TEST ACCOUNT",
+        "Vanguard Logistics",
+        "Vertex Logistics",
+        "Zenith Distribution",
+        "Zenith Holdings",
+        "Zenith Logistics"
+      ],
+      "top5_share": 0.323842,
+      "top5_sales": 103860.87,
+      "top10_customers": [
+        {
+          "name": "Cascade Commerce",
+          "sales": 22256.78,
+          "profit": 9142.28,
+          "margin": 0.410764,
+          "share_of_sales": 0.069398
+        },
+        {
+          "name": "Meridian Partners",
+          "sales": 21997.55,
+          "profit": 9142.28,
+          "margin": 0.415604,
+          "share_of_sales": 0.068589
+        },
+        {
+          "name": "Keystone Commerce",
+          "sales": 21860.13,
+          "profit": 8646.83,
+          "margin": 0.395553,
+          "share_of_sales": 0.068161
+        },
+        {
+          "name": "Pinnacle Commerce",
+          "sales": 19150.4,
+          "profit": 6674.46,
+          "margin": 0.348528,
+          "share_of_sales": 0.059712
+        },
+        {
+          "name": "Pinnacle Distribution",
+          "sales": 18596.01,
+          "profit": 6700.76,
+          "margin": 0.360333,
+          "share_of_sales": 0.057983
+        },
+        {
+          "name": "Pioneer Holdings",
+          "sales": 17950.86,
+          "profit": 6508.3,
+          "margin": 0.362562,
+          "share_of_sales": 0.055972
+        },
+        {
+          "name": "Keystone Partners",
+          "sales": 17770.86,
+          "profit": 5864.48,
+          "margin": 0.330005,
+          "share_of_sales": 0.05541
+        },
+        {
+          "name": "Zenith Group",
+          "sales": 13638.75,
+          "profit": 4739.63,
+          "margin": 0.347512,
+          "share_of_sales": 0.042526
+        },
+        {
+          "name": "Catalyst Partners",
+          "sales": 13486.21,
+          "profit": 4596.87,
+          "margin": 0.340857,
+          "share_of_sales": 0.042051
+        },
+        {
+          "name": "Momentum Group",
+          "sales": 13372.2,
+          "profit": 6017.49,
+          "margin": 0.45,
+          "share_of_sales": 0.041695
+        }
+      ],
+      "by_region": [
+        {
+          "name": "Asia Pacific",
+          "sales": 106719.51,
+          "profit": 39460.75,
+          "margin": 0.369761,
+          "share_of_sales": 0.332756
+        },
+        {
+          "name": "Europe",
+          "sales": 91442.31,
+          "profit": 36385.79,
+          "margin": 0.39791,
+          "share_of_sales": 0.285121
+        },
+        {
+          "name": "North America",
+          "sales": 68384.05,
+          "profit": 24323.31,
+          "margin": 0.355687,
+          "share_of_sales": 0.213224
+        },
+        {
+          "name": "Latin America",
+          "sales": 33311.21,
+          "profit": 12612.34,
+          "margin": 0.378621,
+          "share_of_sales": 0.103866
+        },
+        {
+          "name": "Middle East",
+          "sales": 20857.14,
+          "profit": 7044.78,
+          "margin": 0.337763,
+          "share_of_sales": 0.065033
+        }
+      ],
+      "by_channel": [
+        {
+          "name": 30,
+          "sales": 96095.28,
+          "profit": 36891.42,
+          "margin": 0.383905,
+          "share_of_sales": 0.299629
+        },
+        {
+          "name": 10,
+          "sales": 89460.83,
+          "profit": 32675.72,
+          "margin": 0.365252,
+          "share_of_sales": 0.278943
+        },
+        {
+          "name": 20,
+          "sales": 83048.68,
+          "profit": 30657.34,
+          "margin": 0.369149,
+          "share_of_sales": 0.258949
+        },
+        {
+          "name": 40,
+          "sales": 52109.43,
+          "profit": 19602.49,
+          "margin": 0.376179,
+          "share_of_sales": 0.162479
+        }
+      ],
+      "by_product": [
+        {
+          "name": "Team M047",
+          "sales": 18732.84,
+          "profit": 7163.76,
+          "margin": 0.382417,
+          "share_of_sales": 0.05841,
+          "category": "Sports"
+        },
+        {
+          "name": "Decor M026",
+          "sales": 17952.6,
+          "profit": 6570.64,
+          "margin": 0.365999,
+          "share_of_sales": 0.055977,
+          "category": "Home"
+        },
+        {
+          "name": "Phones M036",
+          "sales": 17620.09,
+          "profit": 5973.77,
+          "margin": 0.339032,
+          "share_of_sales": 0.05494,
+          "category": "Electronics"
+        },
+        {
+          "name": "Womens M058",
+          "sales": 16612.68,
+          "profit": 5885.62,
+          "margin": 0.354285,
+          "share_of_sales": 0.051799,
+          "category": "Apparel"
+        },
+        {
+          "name": "Audio M002",
+          "sales": 15568.32,
+          "profit": 5864.04,
+          "margin": 0.376665,
+          "share_of_sales": 0.048543,
+          "category": "Electronics"
+        },
+        {
+          "name": "Phones M018",
+          "sales": 13728.44,
+          "profit": 4979.74,
+          "margin": 0.362732,
+          "share_of_sales": 0.042806,
+          "category": "Electronics"
+        },
+        {
+          "name": "Fitness M027",
+          "sales": 13677.4,
+          "profit": 4759.71,
+          "margin": 0.347998,
+          "share_of_sales": 0.042647,
+          "category": "Sports"
+        },
+        {
+          "name": "Skincare M012",
+          "sales": 13303.8,
+          "profit": 5560.95,
+          "margin": 0.417997,
+          "share_of_sales": 0.041482,
+          "category": "Beauty"
+        },
+        {
+          "name": "Furniture M043",
+          "sales": 13207.8,
+          "profit": 4640.31,
+          "margin": 0.351331,
+          "share_of_sales": 0.041182,
+          "category": "Home"
+        },
+        {
+          "name": "Kids M059",
+          "sales": 12529.93,
+          "profit": 4293.2,
+          "margin": 0.342636,
+          "share_of_sales": 0.039069,
+          "category": "Apparel"
+        },
+        {
+          "name": "Tools M051",
+          "sales": 12187.36,
+          "profit": 4560.7,
+          "margin": 0.374216,
+          "share_of_sales": 0.038001,
+          "category": "Industrial"
+        },
+        {
+          "name": "Phones M054",
+          "sales": 11137.89,
+          "profit": 4068.63,
+          "margin": 0.365296,
+          "share_of_sales": 0.034728,
+          "category": "Electronics"
+        },
+        {
+          "name": "Womens M004",
+          "sales": 10984.64,
+          "profit": 4805.74,
+          "margin": 0.437496,
+          "share_of_sales": 0.034251,
+          "category": "Apparel"
+        },
+        {
+          "name": "Fasteners M035",
+          "sales": 10340.1,
+          "profit": 3660.39,
+          "margin": 0.353999,
+          "share_of_sales": 0.032241,
+          "category": "Industrial"
+        },
+        {
+          "name": "Safety M016",
+          "sales": 8654.4,
+          "profit": 3340.61,
+          "margin": 0.386001,
+          "share_of_sales": 0.026985,
+          "category": "Industrial"
+        },
+        {
+          "name": "Skincare M048",
+          "sales": 7255.08,
+          "profit": 2864.09,
+          "margin": 0.39477,
+          "share_of_sales": 0.022622,
+          "category": "Beauty"
+        },
+        {
+          "name": "Makeup M013",
+          "sales": 6325.38,
+          "profit": 2846.34,
+          "margin": 0.449987,
+          "share_of_sales": 0.019723,
+          "category": "Beauty"
+        },
+        {
+          "name": "Fragrance M032",
+          "sales": 6115.77,
+          "profit": 1773.54,
+          "margin": 0.289995,
+          "share_of_sales": 0.019069,
+          "category": "Beauty"
+        },
+        {
+          "name": "Furniture M025",
+          "sales": 5912.4,
+          "profit": 2045.75,
+          "margin": 0.34601,
+          "share_of_sales": 0.018435,
+          "category": "Home"
+        },
+        {
+          "name": "Makeup M031",
+          "sales": 5553.45,
+          "profit": 2153.51,
+          "margin": 0.387779,
+          "share_of_sales": 0.017316,
+          "category": "Beauty"
+        },
+        {
+          "name": "Decor M044",
+          "sales": 5389.92,
+          "profit": 2425.5,
+          "margin": 0.450007,
+          "share_of_sales": 0.016806,
+          "category": "Home"
+        },
+        {
+          "name": "Laptops M037",
+          "sales": 4967.04,
+          "profit": 1768.97,
+          "margin": 0.356142,
+          "share_of_sales": 0.015487,
+          "category": "Electronics"
+        },
+        {
+          "name": "Mens M021",
+          "sales": 4938.78,
+          "profit": 2024.88,
+          "margin": 0.409996,
+          "share_of_sales": 0.015399,
+          "category": "Apparel"
+        },
+        {
+          "name": "Fitness M045",
+          "sales": 4819.9,
+          "profit": 1397.8,
+          "margin": 0.290006,
+          "share_of_sales": 0.015029,
+          "category": "Sports"
+        },
+        {
+          "name": "Mens M039",
+          "sales": 4360.56,
+          "profit": 1896.83,
+          "margin": 0.434997,
+          "share_of_sales": 0.013596,
+          "category": "Apparel"
+        },
+        {
+          "name": "Makeup M049",
+          "sales": 3984.8,
+          "profit": 1633.74,
+          "margin": 0.409993,
+          "share_of_sales": 0.012425,
+          "category": "Beauty"
+        },
+        {
+          "name": "Fasteners M017",
+          "sales": 3392.8,
+          "profit": 1391.04,
+          "margin": 0.409998,
+          "share_of_sales": 0.010579,
+          "category": "Industrial"
+        },
+        {
+          "name": "Kitchen M024",
+          "sales": 3371.6,
+          "profit": 1247.5,
+          "margin": 0.370002,
+          "share_of_sales": 0.010513,
+          "category": "Home"
+        },
+        {
+          "name": "Fragrance M050",
+          "sales": 3031.32,
+          "profit": 1242.84,
+          "margin": 0.41,
+          "share_of_sales": 0.009452,
+          "category": "Beauty"
+        },
+        {
+          "name": "Mens M057",
+          "sales": 3030.64,
+          "profit": 1000.08,
+          "margin": 0.32999,
+          "share_of_sales": 0.00945,
+          "category": "Apparel"
+        },
+        {
+          "name": "Audio M020",
+          "sales": 2909.88,
+          "profit": 1076.64,
+          "margin": 0.369995,
+          "share_of_sales": 0.009073,
+          "category": "Electronics"
+        },
+        {
+          "name": "Furniture M007",
+          "sales": 2874.6,
+          "profit": 1216.89,
+          "margin": 0.423325,
+          "share_of_sales": 0.008963,
+          "category": "Home"
+        },
+        {
+          "name": "Laptops M019",
+          "sales": 2779.84,
+          "profit": 1250.92,
+          "margin": 0.449997,
+          "share_of_sales": 0.008668,
+          "category": "Electronics"
+        },
+        {
+          "name": "Fragrance M014",
+          "sales": 2702.15,
+          "profit": 1114.25,
+          "margin": 0.412357,
+          "share_of_sales": 0.008425,
+          "category": "Beauty"
+        },
+        {
+          "name": "Audio M038",
+          "sales": 2576.55,
+          "profit": 1056.39,
+          "margin": 0.410002,
+          "share_of_sales": 0.008034,
+          "category": "Electronics"
+        },
+        {
+          "name": "Kitchen M006",
+          "sales": 2531.04,
+          "profit": 890.06,
+          "margin": 0.351658,
+          "share_of_sales": 0.007892,
+          "category": "Home"
+        },
+        {
+          "name": "Womens M022",
+          "sales": 2438.04,
+          "profit": 837.1,
+          "margin": 0.34335,
+          "share_of_sales": 0.007602,
+          "category": "Apparel"
+        },
+        {
+          "name": "Laptops M055",
+          "sales": 2300.5,
+          "profit": 796.0,
+          "margin": 0.346012,
+          "share_of_sales": 0.007173,
+          "category": "Electronics"
+        },
+        {
+          "name": "Skincare M030",
+          "sales": 2137.5,
+          "profit": 876.42,
+          "margin": 0.410021,
+          "share_of_sales": 0.006665,
+          "category": "Beauty"
+        },
+        {
+          "name": "Team M029",
+          "sales": 2133.12,
+          "profit": 618.6,
+          "margin": 0.289998,
+          "share_of_sales": 0.006651,
+          "category": "Sports"
+        },
+        {
+          "name": "Tools M033",
+          "sales": 1923.25,
+          "profit": 601.72,
+          "margin": 0.312866,
+          "share_of_sales": 0.005997,
+          "category": "Industrial"
+        },
+        {
+          "name": "Kitchen M060",
+          "sales": 1845.6,
+          "profit": 697.66,
+          "margin": 0.378013,
+          "share_of_sales": 0.005755,
+          "category": "Home"
+        },
+        {
+          "name": "Fasteners M053",
+          "sales": 1830.15,
+          "profit": 823.55,
+          "margin": 0.44999,
+          "share_of_sales": 0.005706,
+          "category": "Industrial"
+        },
+        {
+          "name": "Outdoor M010",
+          "sales": 1597.24,
+          "profit": 590.98,
+          "margin": 0.370001,
+          "share_of_sales": 0.00498,
+          "category": "Sports"
+        },
+        {
+          "name": "Kids M041",
+          "sales": 1588.44,
+          "profit": 587.72,
+          "margin": 0.369998,
+          "share_of_sales": 0.004953,
+          "category": "Apparel"
+        },
+        {
+          "name": "Outdoor M028",
+          "sales": 1252.64,
+          "profit": 413.36,
+          "margin": 0.329991,
+          "share_of_sales": 0.003906,
+          "category": "Sports"
+        },
+        {
+          "name": "Kitchen M042",
+          "sales": 1185.8,
+          "profit": 503.1,
+          "margin": 0.424271,
+          "share_of_sales": 0.003697,
+          "category": "Home"
+        },
+        {
+          "name": "Team M011",
+          "sales": 995.28,
+          "profit": 346.77,
+          "margin": 0.348415,
+          "share_of_sales": 0.003103,
+          "category": "Sports"
+        },
+        {
+          "name": "Laptops M001",
+          "sales": 883.6,
+          "profit": 326.92,
+          "margin": 0.369986,
+          "share_of_sales": 0.002755,
+          "category": "Electronics"
+        },
+        {
+          "name": "Kids M005",
+          "sales": 782.76,
+          "profit": 320.94,
+          "margin": 0.410011,
+          "share_of_sales": 0.002441,
+          "category": "Apparel"
+        },
+        {
+          "name": "Safety M052",
+          "sales": 727.6,
+          "profit": 210.97,
+          "margin": 0.289953,
+          "share_of_sales": 0.002269,
+          "category": "Industrial"
+        },
+        {
+          "name": "Audio M056",
+          "sales": 689.36,
+          "profit": 282.66,
+          "margin": 0.410032,
+          "share_of_sales": 0.002149,
+          "category": "Electronics"
+        },
+        {
+          "name": "Safety M034",
+          "sales": 654.05,
+          "profit": 294.32,
+          "margin": 0.449996,
+          "share_of_sales": 0.002039,
+          "category": "Industrial"
+        },
+        {
+          "name": "Old Model A0",
+          "sales": 410.0,
+          "profit": 151.7,
+          "margin": 0.37,
+          "share_of_sales": 0.001278,
+          "category": null
+        },
+        {
+          "name": "Legacy Widget X9",
+          "sales": 258.0,
+          "profit": 95.46,
+          "margin": 0.37,
+          "share_of_sales": 0.000804,
+          "category": null
+        },
+        {
+          "name": "Retired Cable Z1",
+          "sales": 19.5,
+          "profit": 5.65,
+          "margin": 0.289744,
+          "share_of_sales": 6.1e-05,
+          "category": null
+        }
+      ],
+      "lowest_margin_among_top10_products": {
+        "name": "Phones M036",
+        "sales": 17620.09,
+        "profit": 5973.77,
+        "margin": 0.339032,
+        "share_of_sales": 0.05494,
+        "category": "Electronics"
+      },
+      "discount_value": 17046.241,
+      "lines_with_discount": 63,
+      "lines": 126,
+      "sales_on_discounted_lines": 166354.08
+    },
+    "order_to_cash": {
+      "stages": {
+        "order_to_first_shipment": {
+          "average_days": 2.340909,
+          "orders": 44
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 6.025,
+          "orders": 40
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.7,
+          "orders": 40
+        },
+        "invoice_to_last_payment": {
+          "average_days": 20.111111,
+          "orders": 36
+        },
+        "order_to_last_payment": {
+          "average_days": 31.305556,
+          "orders": 36
+        }
+      },
+      "stages_fully_paid_orders_only": {
+        "order_to_first_shipment": {
+          "average_days": 2.444444,
+          "orders": 36
+        },
+        "first_shipment_to_last_delivery": {
+          "average_days": 6.0,
+          "orders": 36
+        },
+        "last_delivery_to_invoice": {
+          "average_days": 2.75,
+          "orders": 36
+        },
+        "invoice_to_last_payment": {
+          "average_days": 20.111111,
+          "orders": 36
+        },
+        "order_to_last_payment": {
+          "average_days": 31.305556,
+          "orders": 36
+        }
+      },
+      "order_to_last_payment_by_order_month": [
+        {
+          "order_month": "2026-01",
+          "average_days": 31.333333,
+          "orders": 3,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-02",
+          "average_days": 37.2,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-03",
+          "average_days": null,
+          "orders": 0,
+          "orders_placed": 1
+        },
+        {
+          "order_month": "2026-04",
+          "average_days": 24.75,
+          "orders": 4,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-05",
+          "average_days": 26.5,
+          "orders": 2,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-06",
+          "average_days": 42.0,
+          "orders": 1,
+          "orders_placed": 2
+        },
+        {
+          "order_month": "2026-07",
+          "average_days": 36.0,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-08",
+          "average_days": 31.4,
+          "orders": 5,
+          "orders_placed": 5
+        },
+        {
+          "order_month": "2026-09",
+          "average_days": 33.166667,
+          "orders": 6,
+          "orders_placed": 7
+        },
+        {
+          "order_month": "2026-10",
+          "average_days": 35.0,
+          "orders": 2,
+          "orders_placed": 4
+        },
+        {
+          "order_month": "2026-11",
+          "average_days": 14.0,
+          "orders": 2,
+          "orders_placed": 3
+        },
+        {
+          "order_month": "2026-12",
+          "average_days": 19.0,
+          "orders": 1,
+          "orders_placed": 5
+        }
+      ],
+      "orders_not_shipped": 4,
+      "orders_shipped_no_delivery_date": 4,
+      "orders_delivered_no_invoice": 0,
+      "orders_invoiced_no_payment": 4,
+      "orders_complete": 36,
+      "orders_partly_delivered": 0,
+      "orders_part_paid": 0,
+      "unpaid_invoiced_value": 29865.83,
+      "sales_of_all_stuck_orders": 99965.61,
+      "orders_overpaid": 2,
+      "overpaid_value": 7840.08,
+      "stuck_orders_count": 12,
+      "stuck_orders": [
+        {
+          "order": "ORD00003",
+          "customer": "Horizon Logistics",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-03-24",
+          "value": 6742.06,
+          "days_to_latest_delivery_or_payment": 282,
+          "days_to_latest_order": 277
+        },
+        {
+          "order": "ORD00033",
+          "customer": "Cascade Commerce",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-04-06",
+          "value": 5818.72,
+          "days_to_latest_delivery_or_payment": 269,
+          "days_to_latest_order": 264
+        },
+        {
+          "order": "ORD00018",
+          "customer": "Apex Commerce",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-05-24",
+          "value": 9988.67,
+          "days_to_latest_delivery_or_payment": 221,
+          "days_to_latest_order": 216
+        },
+        {
+          "order": "ORD00053",
+          "customer": "Horizon Logistics",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-06-06",
+          "value": 3556.39,
+          "days_to_latest_delivery_or_payment": 208,
+          "days_to_latest_order": 203
+        },
+        {
+          "order": "ORD00037",
+          "customer": "Pioneer Holdings",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-09-12",
+          "value": 6030.75,
+          "days_to_latest_delivery_or_payment": 110,
+          "days_to_latest_order": 105
+        },
+        {
+          "order": "ORD00039",
+          "customer": "Keystone Partners",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-10-05",
+          "value": 17770.86,
+          "days_to_latest_delivery_or_payment": 87,
+          "days_to_latest_order": 82
+        },
+        {
+          "order": "ORD00022",
+          "customer": "Catalyst Partners",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-10-15",
+          "value": 7450.5,
+          "days_to_latest_delivery_or_payment": 77,
+          "days_to_latest_order": 72
+        },
+        {
+          "order": "ORD00090",
+          "customer": "Pinnacle Distribution",
+          "status": "Delivered",
+          "state": "invoiced, no payment",
+          "order_date": "2026-11-04",
+          "value": 14459.97,
+          "days_to_latest_delivery_or_payment": 57,
+          "days_to_latest_order": 52
+        },
+        {
+          "order": "ORD00093",
+          "customer": "Zenith Group",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-12-03",
+          "value": 6589.78,
+          "days_to_latest_delivery_or_payment": 28,
+          "days_to_latest_order": 23
+        },
+        {
+          "order": "ORD00095",
+          "customer": "Pinnacle Commerce",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-12-18",
+          "value": 8847.15,
+          "days_to_latest_delivery_or_payment": 13,
+          "days_to_latest_order": 8
+        },
+        {
+          "order": "ORD00096",
+          "customer": "Cascade Retail",
+          "status": "Shipped",
+          "state": "shipped, no delivery date",
+          "order_date": "2026-12-21",
+          "value": 2466.33,
+          "days_to_latest_delivery_or_payment": 10,
+          "days_to_latest_order": 5
+        },
+        {
+          "order": "ORD00097",
+          "customer": "Meridian Group",
+          "status": "Processing",
+          "state": "not shipped",
+          "order_date": "2026-12-26",
+          "value": 10244.43,
+          "days_to_latest_delivery_or_payment": 5,
+          "days_to_latest_order": 0
+        }
+      ]
+    },
+    "campaigns": {
+      "overall": {
+        "spend": 19332.49,
+        "budget": 19000,
+        "budget_used": 1.017499,
+        "clicks": 79038,
+        "impressions": 2613403,
+        "cost_per_click": 0.244597,
+        "click_rate": 0.030243,
+        "over_budget": true
+      },
+      "per_campaign": [
+        {
+          "campaign": "New Year Clearance",
+          "channel": "Email",
+          "start": "2026-01-02",
+          "spend": 7188.62,
+          "budget": 7000,
+          "budget_used": 1.026946,
+          "clicks": 25633,
+          "impressions": 878066,
+          "cost_per_click": 0.280444,
+          "click_rate": 0.029193,
+          "over_budget": true
+        },
+        {
+          "campaign": "Spring Launch 2026",
+          "channel": "Social",
+          "start": "2026-03-01",
+          "spend": 12143.87,
+          "budget": 12000,
+          "budget_used": 1.011989,
+          "clicks": 53405,
+          "impressions": 1735337,
+          "cost_per_click": 0.227392,
+          "click_rate": 0.030775,
+          "over_budget": true
+        }
+      ],
+      "spend_by_month": {
+        "2026-01": 7188.62,
+        "2026-03": 12143.87
+      },
+      "campaigns_over_own_budget": [
+        "New Year Clearance",
+        "Spring Launch 2026"
+      ]
+    }
+  },
+  "growth_2026_vs_2025": {
+    "total_sales": -0.034584,
+    "orders": -0.020408,
+    "average_order_value": -0.014471,
+    "profit": 0.000185,
+    "target": -0.042857
+  },
+  "filter_tests": {
+    "region_europe_2026": {
+      "sales": 91442.31,
+      "orders": 13,
+      "active_customers": 8,
+      "top5_share": 0.852779,
+      "share_of_the_overall_all_data_top5": 0.243397,
+      "profit": 36385.79,
+      "margin": 0.39791,
+      "average_order_value": 7034.023846
+    },
+    "category_electronics_2025": {
+      "sales": 96463.23,
+      "orders": 24,
+      "active_customers": 19,
+      "top5_share": 0.578781,
+      "share_of_the_overall_all_data_top5": 0.345511,
+      "profit": 33960.37,
+      "margin": 0.352055,
+      "average_order_value": 4019.30125
+    },
+    "channel_10_2026": {
+      "sales": 89460.83,
+      "orders": 12,
+      "active_customers": 10,
+      "top5_share": 0.637025,
+      "share_of_the_overall_all_data_top5": 0.124496,
+      "profit": 32675.72,
+      "margin": 0.365252,
+      "average_order_value": 7455.069167
+    },
+    "customer_summit_commerce_all": {
+      "sales": 40462.21,
+      "orders": 6,
+      "active_customers": 1,
+      "top5_share": 1.0,
+      "share_of_the_overall_all_data_top5": 1.0,
+      "profit": 14881.44,
+      "margin": 0.367786,
+      "average_order_value": 6743.701667
+    },
+    "customer_summit_commerce_2025": {
+      "sales": 35557.61,
+      "orders": 5,
+      "active_customers": 1,
+      "top5_share": 1.0,
+      "share_of_the_overall_all_data_top5": 1.0,
+      "profit": 13455.69,
+      "margin": 0.378419,
+      "average_order_value": 7111.522
+    },
+    "customer_summit_commerce_2026": {
+      "sales": 4904.6,
+      "orders": 1,
+      "active_customers": 1,
+      "top5_share": 1.0,
+      "share_of_the_overall_all_data_top5": 1.0,
+      "profit": 1425.75,
+      "margin": 0.290696,
+      "average_order_value": 4904.6
+    }
+  }
+}

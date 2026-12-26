@@ -1,0 +1,32 @@
+table fact_sales_target
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column target_revenue
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: target_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales_target = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				  Source = sales_targets,
+				  #"Renamed columns" = Table.RenameColumns(Source, {{"Period", "period"}, {"TargetRevenue", "target_revenue"}}),
+				  #"Renamed Columns 1" = Table.RenameColumns(#"Renamed columns", {{"period", "date"}})
+				in
+				  #"Renamed Columns 1"
+
+	annotation PBI_ResultType = Table

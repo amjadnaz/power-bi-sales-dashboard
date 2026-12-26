@@ -1,0 +1,91 @@
+relationship fact_inventory_product_key_to_dim_products_product_key
+	fromColumn: fact_inventory.product_key
+	toColumn: dim_products.product_key
+
+relationship fact_sales_product_key_to_dim_products_product_key
+	fromColumn: fact_sales.product_key
+	toColumn: dim_products.product_key
+
+relationship fact_sales_customer_id_to_dim_customer_customer_id
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_sales_flag_key_to_dim_order_flags_flag_key
+	fromColumn: fact_sales.flag_key
+	toColumn: dim_order_flags.flag_key
+
+relationship fact_sales_bill_to_city_key_to_dim_geo_geo_key
+	fromColumn: fact_sales.bill_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship fact_sales_ship_to_city_key_to_dim_geo_geo_key
+	isActive: false
+	fromColumn: fact_sales.ship_to_city_key
+	toColumn: dim_geo.geo_key
+
+relationship fact_promo_coverage_product_key_to_dim_products_product_key
+	fromColumn: fact_promo_coverage.product_key
+	toColumn: dim_products.product_key
+
+relationship fact_promo_coverage_campaign_key_to_dim_campaign_campaign_key
+	fromColumn: fact_promo_coverage.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship fact_campaign_campaign_key_to_dim_campaign_campaign_key
+	fromColumn: fact_campaign.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship fact_order_process_customer_id_to_dim_customer_customer_id
+	fromColumn: fact_order_process.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship fact_sales_target_date_to_dim_date_date
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_sales_target.date
+	toColumn: dim_date.date
+
+relationship dim_campaign_end_date_to_dim_date_date
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_campaign.end_date
+	toColumn: dim_date.date
+
+relationship fact_campaign_date_to_dim_date_date
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_campaign.date
+	toColumn: dim_date.date
+
+relationship fact_inventory_month_to_dim_date_date
+	fromColumn: fact_inventory.month
+	toColumn: dim_date.date
+
+relationship fact_sales_order_date_to_dim_date_date
+	fromColumn: fact_sales.order_date
+	toColumn: dim_date.date
+
+relationship fact_order_process_order_date_to_dim_date_date
+	fromColumn: fact_order_process.order_date
+	toColumn: dim_date.date
+
+relationship fact_order_process_delivery_date_to_dim_date_date
+	isActive: false
+	fromColumn: fact_order_process.delivery_date
+	toColumn: dim_date.date
+
+relationship fact_order_process_invoice_date_to_dim_date_date
+	isActive: false
+	fromColumn: fact_order_process.invoice_date
+	toColumn: dim_date.date
+
+relationship fact_order_process_pay_date_to_dim_date_date
+	isActive: false
+	fromColumn: fact_order_process.pay_date
+	toColumn: dim_date.date
+
+relationship fact_order_process_ship_date_to_dim_date_date
+	isActive: false
+	fromColumn: fact_order_process.ship_date
+	toColumn: dim_date.date

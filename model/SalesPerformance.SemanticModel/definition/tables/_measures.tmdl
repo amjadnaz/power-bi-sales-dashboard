@@ -1,0 +1,323 @@
+table _measures
+
+	measure total_sales = SUM(fact_sales[line_total])
+		formatString: 0
+
+	measure total_orders = DISTINCTCOUNT(fact_sales[order_id])
+		formatString: 0
+
+	measure base_total_customers = DISTINCTCOUNT(dim_customer[customer_id])
+		formatString: 0
+
+	measure avg_days_to_deliver = AVERAGE(fact_order_process[order_to_pay_diff])
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_cost = SUMX(fact_sales, fact_sales[quantity] * fact_sales[unit_cost])
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_profit = [total_sales] - [total_cost]
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure margin_pct = DIVIDE( [total_profit], [total_sales])
+		formatString: 0.00%;-0.00%;0.00%
+
+	measure avg_order_value = DIVIDE([total_sales], [total_orders])
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure discount_amount = SUMX(fact_sales, fact_sales[discount_percentage] * (fact_sales[quantity] * fact_sales[unit_price]))
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_target = SUM(fact_sales_target[target_revenue])
+		formatString: 0
+
+	measure target_gap = [total_sales] - [total_target]
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure target_pct = DIVIDE([total_sales] , [total_target])
+		formatString: 0.00%;-0.00%;0.00%
+
+	measure sales_ytd = TOTALYTD([total_sales],dim_date[date])
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure sales_last_year = CALCULATE([total_sales], SAMEPERIODLASTYEAR(dim_date[date]))
+		formatString: 0
+
+	measure growth_pct = DIVIDE(([total_sales] - [sales_last_year]), [sales_last_year] )
+		formatString: 0.00%;-0.00%;0.00%
+
+	/// This row as a share of all customers' sales.
+	measure sales_share = DIVIDE( [total_sales], CALCULATE( [total_sales], ALL( dim_customer ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Customers
+
+	/// Customers with at least one order in the period shown.
+	measure active_customers = DISTINCTCOUNT( fact_sales[customer_id] )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers on the list with no orders in the period shown.
+	measure inactive_customers = [base_total_customers] - [active_customers]
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Place by sales. Blank when the customer has no sales.
+	measure customer_rank = IF( NOT ISBLANK( [total_sales] ), RANKX( ALL( dim_customer[customer_name] ), [total_sales] ) )
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Share of sales from the five biggest customers, within whatever region or year is in view.
+	measure top5_share =
+			VAR top5 =
+				TOPN( 5, ALL( dim_customer[customer_name] ), [total_sales] )
+			RETURN
+				DIVIDE( CALCULATE( [total_sales], top5 ), CALCULATE( [total_sales], ALL( dim_customer[customer_name] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Customers
+
+	/// Sales in the latest year, only for the months that both years can be compared on.
+	measure lfl_sales =
+			VAR first_order = CALCULATE( MIN( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR last_order = CALCULATE( MAX( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR period_start = EDATE( EOMONTH( first_order, -1 ) + 1, 12 )
+			RETURN
+				CALCULATE( [total_sales], DATESBETWEEN( dim_date[date], period_start, EOMONTH( last_order, 0 ) ) )
+		formatString: #,0
+		displayFolder: Like for like
+
+	/// The same months, one year earlier.
+	measure lfl_sales_prev =
+			VAR first_order = CALCULATE( MIN( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR last_order = CALCULATE( MAX( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR period_start = EOMONTH( first_order, -1 ) + 1
+			RETURN
+				CALCULATE( [total_sales], DATESBETWEEN( dim_date[date], period_start, EOMONTH( last_order, -12 ) ) )
+		formatString: #,0
+		displayFolder: Like for like
+
+	/// Growth over the same months of both years.
+	measure lfl_growth_pct = DIVIDE( [lfl_sales] - [lfl_sales_prev], [lfl_sales_prev] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Like for like
+
+	/// Growth in the number of orders over the same months.
+	measure lfl_orders_growth =
+			VAR first_order = CALCULATE( MIN( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR last_order = CALCULATE( MAX( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR period_start = EOMONTH( first_order, -1 ) + 1
+			VAR this_year =
+				CALCULATE( [total_orders], DATESBETWEEN( dim_date[date], EDATE( period_start, 12 ), EOMONTH( last_order, 0 ) ) )
+			VAR last_year =
+				CALCULATE( [total_orders], DATESBETWEEN( dim_date[date], period_start, EOMONTH( last_order, -12 ) ) )
+			RETURN
+				DIVIDE( this_year - last_year, last_year )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Like for like
+
+	/// Growth in average order value over the same months.
+	measure lfl_order_value_growth = DIVIDE( 1 + [lfl_growth_pct], 1 + [lfl_orders_growth] ) - 1
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Like for like
+
+	/// Running total that stops at the last order, so the line does not run on into empty months.
+	measure sales_ytd_to_date =
+			VAR last_order = CALCULATE( MAX( fact_sales[order_date] ), REMOVEFILTERS() )
+			VAR first_order = CALCULATE( MIN( fact_sales[order_date] ), REMOVEFILTERS() )
+			RETURN
+				IF(
+					MIN( dim_date[date] ) <= last_order && MAX( dim_date[date] ) >= first_order,
+					[sales_ytd]
+				)
+		formatString: #,0
+		displayFolder: Like for like
+
+	/// The latest date anywhere in the order data. Waiting times are counted to this date, not to today.
+	measure data_as_of =
+			CALCULATE(
+				MAX( MAX( fact_order_process[pay_date] ), MAX( fact_order_process[delivery_date] ) ),
+				REMOVEFILTERS()
+			)
+		formatString: d mmm yyyy
+		displayFolder: Order to cash
+
+	/// Order to first shipment. Counts each order once.
+	measure days_to_ship =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MIN( fact_order_process[order_date] ) )
+				VAR step_end = CALCULATE( MIN( fact_order_process[ship_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// First shipment to last delivery. Counts each order once.
+	measure days_to_deliver =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MIN( fact_order_process[ship_date] ) )
+				VAR step_end = CALCULATE( MAX( fact_order_process[delivery_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// Last delivery to invoice. Counts each order once.
+	measure days_to_invoice =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MAX( fact_order_process[delivery_date] ) )
+				VAR step_end = CALCULATE( MIN( fact_order_process[invoice_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// Invoice to last payment. Counts each order once.
+	measure days_to_pay =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MIN( fact_order_process[invoice_date] ) )
+				VAR step_end = CALCULATE( MAX( fact_order_process[pay_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// Order to last payment. Counts each order once.
+	measure days_order_to_cash =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MIN( fact_order_process[order_date] ) )
+				VAR step_end = CALCULATE( MAX( fact_order_process[pay_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// Order to last delivery. Counts each order once.
+	measure days_order_to_delivery =
+			AVERAGEX(
+				VALUES( fact_order_process[order_id] ),
+				VAR step_start = CALCULATE( MIN( fact_order_process[order_date] ) )
+				VAR step_end = CALCULATE( MAX( fact_order_process[delivery_date] ) )
+				RETURN
+					IF( NOT ISBLANK( step_start ) && NOT ISBLANK( step_end ), INT( step_end - step_start ) )
+			)
+		formatString: #,0.0
+		displayFolder: Order to cash
+
+	/// Where this order is stuck. Blank when it is paid, or when more than one order is in view.
+	measure order_stage =
+			IF(
+				HASONEVALUE( fact_order_process[order_id] ),
+				SWITCH(
+					TRUE(),
+					ISBLANK( MAX( fact_order_process[ship_date] ) ), "Not shipped",
+					ISBLANK( MAX( fact_order_process[delivery_date] ) ), "Not delivered",
+					ISBLANK( MAX( fact_order_process[pay_date] ) ), "Not paid"
+				)
+			)
+		displayFolder: Order to cash
+
+	/// Orders with no shipment.
+	measure orders_not_shipped = COUNTROWS( FILTER( VALUES( fact_order_process[order_id] ), [order_stage] = "Not shipped" ) ) + 0
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Orders shipped with no delivery date.
+	measure orders_not_delivered = COUNTROWS( FILTER( VALUES( fact_order_process[order_id] ), [order_stage] = "Not delivered" ) ) + 0
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Orders delivered and invoiced with no payment.
+	measure orders_not_paid = COUNTROWS( FILTER( VALUES( fact_order_process[order_id] ), [order_stage] = "Not paid" ) ) + 0
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Sales value of the orders in view on the order process table.
+	measure order_value = CALCULATE( [total_sales], TREATAS( VALUES( fact_order_process[order_id] ), fact_sales[order_id] ) )
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Value of the orders that were invoiced and not paid.
+	measure unpaid_value = SUMX( FILTER( VALUES( fact_order_process[order_id] ), [order_stage] = "Not paid" ), [order_value] )
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Days from the order to the latest date in the data, for stuck orders only.
+	measure days_waiting =
+			IF(
+				NOT ISBLANK( [order_stage] ),
+				INT( [data_as_of] - MIN( fact_order_process[order_date] ) )
+			)
+		formatString: #,0
+		displayFolder: Order to cash
+
+	/// Planned spend. The budget is stored once per campaign.
+	measure campaign_budget = SUM( dim_campaign[budget] )
+		formatString: #,0
+		displayFolder: Campaigns
+
+	/// Money spent.
+	measure campaign_spend = SUM( fact_campaign[spend] )
+		formatString: #,0
+		displayFolder: Campaigns
+
+	/// Spend on the day it happened, not on the campaign end date.
+	measure campaign_spend_by_day =
+			CALCULATE(
+				[campaign_spend],
+				USERELATIONSHIP( fact_campaign[date], dim_date[date] ),
+				CROSSFILTER( dim_campaign[end_date], dim_date[date], NONE )
+			)
+		formatString: #,0
+		displayFolder: Campaigns
+
+	/// Spend as a share of budget.
+	measure budget_used_pct = DIVIDE( [campaign_spend], [campaign_budget] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Campaigns
+
+	/// Budget minus spend. Negative means overspent.
+	measure budget_left = [campaign_budget] - [campaign_spend]
+		formatString: #,0
+		displayFolder: Campaigns
+
+	/// Clicks.
+	measure campaign_clicks = SUM( fact_campaign[clicks] )
+		formatString: #,0
+		displayFolder: Campaigns
+
+	/// Spend divided by clicks.
+	measure cost_per_click = DIVIDE( [campaign_spend], [campaign_clicks] )
+		formatString: 0.00
+		displayFolder: Campaigns
+
+	/// Clicks divided by times shown.
+	measure click_rate = DIVIDE( [campaign_clicks], SUM( fact_campaign[impressions] ) )
+		formatString: 0.00%
+		displayFolder: Campaigns
+
+	column Column
+		formatString: 0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())

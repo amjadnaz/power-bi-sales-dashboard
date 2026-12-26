@@ -1,0 +1,63 @@
+table fact_campaign
+
+	column campaign_key
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: campaign_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column impressions
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_campaign = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				  Source = CAMPAIGN_LOG,
+				  #"Removed columns" = Table.RemoveColumns(Source, {"Channel", "StartDate", "EndDate", "Budget"}),
+				  #"Merged queries" = Table.NestedJoin(#"Removed columns", {"CampaignName"}, dim_campaign, {"campaign_name"}, "dim_campaign", JoinKind.LeftOuter),
+				  #"Expanded dim_campaign" = Table.ExpandTableColumn(#"Merged queries", "dim_campaign", {"campaign_key"}, {"campaign_key"}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Expanded dim_campaign", {"campaign_key", "CampaignName", "Date", "Impressions", "Clicks", "Spend"}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Reordered columns", {"CampaignName"}),
+				  #"Added index" = Table.AddIndexColumn(#"Removed columns 1", "Index", 1, 1, Int64.Type),
+				  #"Renamed columns" = Table.RenameColumns(#"Added index", {{"Date", "date"}, {"Impressions", "impressions"}, {"Clicks", "clicks"}, {"Spend", "spend"}}),
+				  #"Removed columns 2" = Table.RemoveColumns(#"Renamed columns", {"Index"})
+				in
+				  #"Removed columns 2"
+
+	annotation PBI_ResultType = Table

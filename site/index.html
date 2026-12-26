@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are sales growing? A Power BI project by Amjad Nazeer</title>
+<meta name="description" content="A Power BI sales dashboard by Amjad Nazeer, with its data model, DAX and checks. The answer to one question changed with the months counted.">
+<meta name="theme-color" content="#1B2A41">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231B2A41'/%3E%3Cpath d='M4 13V7h3v6zM9 13V3h3v10z' fill='%23E0A458'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <p class="who"><strong>Amjad Nazeer</strong> <span>Power BI, DAX, data modelling, data testing</span></p>
+      <nav aria-label="Sections">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#model">Model</a>
+        <a href="#dax">DAX</a>
+        <a href="#checks">Checks</a>
+        <a href="#credits">Credits</a>
+      </nav>
+    </div>
+
+    <div class="ask">
+      <h1>Are sales growing?</h1>
+      <p>It depends which months you count. My Power BI project gave three answers to one question. Pick one to see the months behind it.</p>
+    </div>
+
+    <div class="answers" role="radiogroup" aria-label="Which months to count">
+      <button type="button" role="radio" data-view="original"><b data-growth="original"></b><span>Full years, original data</span></button>
+      <button type="button" role="radio" data-view="window"><b data-growth="window"></b><span>February to October only</span></button>
+      <button type="button" role="radio" data-view="complete"><b data-growth="complete"></b><span>Both years complete</span></button>
+    </div>
+
+    <div class="stage">
+      <div class="reason" aria-live="polite">
+        <p id="reason"></p>
+        <dl id="counted"></dl>
+      </div>
+      <figure>
+        <ul class="key">
+          <li><i class="k25"></i>2025</li>
+          <li><i class="k26"></i>2026</li>
+          <li data-key="empty"><i class="kno"></i>No orders</li>
+          <li data-key="added"><i class="kadd"></i>Added by script</li>
+          <li data-key="out"><i class="kout"></i>Not counted</li>
+        </ul>
+        <div class="plot" id="plot" tabindex="0" role="group" aria-label="Sales by month for 2025 and 2026. Use the left and right arrow keys to read each month.">
+          <svg id="chart" aria-hidden="true"></svg>
+        </div>
+        <p class="readout" id="readout" aria-live="polite"></p>
+        <details>
+          <summary>See the numbers as a table</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Sales by month"><table id="table"></table></div>
+        </details>
+      </figure>
+    </div>
+    <noscript><p>This page needs JavaScript to draw the chart. The same numbers are in the project's docs folder.</p></noscript>
+  </div>
+</header>
+
+<main id="main">
+  <section id="dashboard">
+    <div class="wrap">
+      <h2>The dashboard has four pages</h2>
+      <p class="lead">Each page answers the questions a sales manager would ask. Select a picture to see it larger.</p>
+      <div class="gallery" id="gallery"></div>
+      <div id="clips" hidden>
+        <h3>The report in use</h3>
+        <div class="clips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="model" class="pale">
+    <div class="wrap">
+      <h2>One star schema sits under every page</h2>
+      <p class="lead">Dimension tables describe things. Fact tables record events. Select a table to see what it links to.</p>
+      <div class="model">
+        <div class="map" id="map">
+          <svg id="wires" aria-hidden="true"></svg>
+          <div class="col" data-col="left" role="group" aria-label="Fact tables"></div>
+          <div class="col" data-col="mid" role="group" aria-label="Dimension tables"></div>
+          <div class="col" data-col="right" role="group" aria-label="More fact tables"></div>
+        </div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+      <ul class="key dark">
+        <li><i class="ndim"></i>Dimension</li>
+        <li><i class="nfact"></i>Fact</li>
+        <li><i class="lon"></i>Active link</li>
+        <li><i class="loff"></i>Not active until a measure asks for it</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dax">
+    <div class="wrap">
+      <h2>Five measures, in plain words</h2>
+      <p class="lead">The model has <span data-n="measure_count"></span> measures. These five show the main ideas.</p>
+      <div class="dax">
+        <div role="tablist" aria-label="Measures" aria-orientation="vertical" id="tabs"></div>
+        <div role="tabpanel" id="code" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checks" class="pale">
+    <div class="wrap">
+      <h2>How it was checked</h2>
+      <div class="bug">
+        <div>
+          <h3>Checking found a bug</h3>
+          <p id="bugtext"></p>
+          <p class="swap"><span><b id="wrong"></b> with the bug</span><span><b id="right"></b> after the fix</span></p>
+        </div>
+        <figure>
+          <figcaption id="deccap"></figcaption>
+          <svg id="december" role="img"></svg>
+        </figure>
+      </div>
+      <div class="tests">
+        <div>
+          <h3>Independent recalculation</h3>
+          <p>A separate Python script works out the expected numbers straight from the workbook. It does not read the DAX or the model. I compared 433 of its values with what Power BI returned, and none were different. These are some of them.</p>
+          <dl class="totals">
+            <div><dt>Total sales</dt><dd data-n="sales"></dd></div>
+            <div><dt>Orders</dt><dd data-n="orders"></dd></div>
+            <div><dt>Profit margin</dt><dd data-n="margin"></dd></div>
+            <div><dt>Average days from order to last payment</dt><dd data-n="days"></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Rules for the added rows</h3>
+          <p>The added rows must pass <span data-n="rules"></span> rules. The rules cover dates, ids, totals and the joins the model uses. The original rows must stay exactly as they were.</p>
+        </div>
+        <div>
+          <h3>Private-details scan</h3>
+          <p>A script searches every file that git would publish for private names. It cannot read words inside a picture, so pictures need a look by eye.</p>
+        </div>
+      </div>
+      <h3>What this data cannot tell you</h3>
+      <ul class="limits">
+        <li id="limit-trend"></li>
+        <li id="limit-target"></li>
+        <li>Orders are not linked to campaigns. The data cannot show that a campaign caused a sale.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="credits">
+  <div class="wrap">
+    <h2>Credits</h2>
+    <div class="credits">
+      <div>
+        <p class="mine">I designed and built most of this project myself, with some help from AI along the way.</p>
+        <p>The course dataset and the model design are by Data with Baraa. <a href="https://www.youtube.com/watch?v=0A2k62YEbfI">Watch the course on YouTube</a>.</p>
+        <p id="madeup"></p>
+      </div>
+      <ul id="links"></ul>
+    </div>
+  </div>
+</footer>
+
+<dialog id="box" aria-labelledby="boxtitle">
+  <div class="boxbar">
+    <h2 id="boxtitle"></h2>
+    <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="view" id="view" tabindex="0" role="region" aria-label="Picture"><img id="big" alt=""></div>
+  <div class="boxnav">
+    <button type="button" id="prev">Previous page</button>
+    <button type="button" id="next">Next page</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

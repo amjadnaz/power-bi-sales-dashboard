@@ -1,0 +1,111 @@
+table dim_customer
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_manager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: contact_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column contact_email
+		dataType: string
+		summarizeBy: none
+		sourceColumn: contact_email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_limit
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: credit_limit
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		queryGroup: 02_dimensions
+		source =
+				let
+				  Source = CUST_MASTER,
+				  #"Removed columns" = Table.RemoveColumns(Source, {"hash_key", "source_id"}),
+				  #"Merged queries" = Table.NestedJoin(#"Removed columns", {"CustomerID"}, user_details, {"UserID"}, "user_details", JoinKind.LeftOuter),
+				  #"Expanded user_details" = Table.ExpandTableColumn(#"Merged queries", "user_details", {"CreditLimit", "Phone"}, {"CreditLimit", "Phone"}),
+				  #"Merged queries 1" = Table.NestedJoin(#"Expanded user_details", {"AddressID"}, Address, {"AddressID"}, "Address", JoinKind.LeftOuter),
+				  #"Expanded Address" = Table.ExpandTableColumn(#"Merged queries 1", "Address", {"Street", "CityName"}, {"Street", "CityName"}),
+				  #"Merged queries 2" = Table.NestedJoin(#"Expanded Address", {"CityName"}, cities, {"CityName"}, "cities", JoinKind.LeftOuter),
+				  #"Expanded cities" = Table.ExpandTableColumn(#"Merged queries 2", "cities", {"RegionName"}, {"RegionName"}),
+				  #"Merged queries 3" = Table.NestedJoin(#"Expanded cities", {"CustomerID"}, customer_contacts, {"CustomerID"}, "customer_contacts", JoinKind.LeftOuter),
+				  #"Expanded customer_contacts" = Table.ExpandTableColumn(#"Merged queries 3", "customer_contacts", {"ContactName", "Email"}, {"ContactName", "Email"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Expanded customer_contacts", {{"CustomerID", "customer_id"}, {"CustomerName", "customer_name"}, {"Segment", "segment"}}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Renamed columns", {"AddressID"}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Removed columns 1", {{"AccountManager", "account_manager"}, {"PaymentTerms", "payment_terms"}, {"CreditLimit", "credit_limit"}, {"Phone", "phone"}, {"Street", "street"}, {"CityName", "city"}, {"RegionName", "region"}, {"ContactName", "contact_name"}, {"Email", "contact_email"}}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Renamed columns 1", {"customer_id", "customer_name", "segment", "account_manager", "contact_name", "contact_email", "phone", "payment_terms", "credit_limit", "street", "city", "region"})
+				in
+				  #"Reordered columns"
+
+	annotation PBI_ResultType = Table

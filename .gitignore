@@ -1,0 +1,24 @@
+# Private names that scripts/check_no_private_details.py looks for
+.private-patterns
+
+# Built report. It holds the id of a private semantic model.
+report/build/
+*.pbix
+
+# Power BI Desktop local files
+.pbi/
+localSettings.json
+cache.abf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and system files
+.env
+.DS_Store
+~$*
+
+# Working files for the launch video
+brag-output/work/

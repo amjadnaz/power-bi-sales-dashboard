@@ -1,0 +1,41 @@
+table dim_date
+
+	column date
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year = YEAR(dim_date[date])
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column month = MONTH(dim_date[date])
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column month_label = FORMAT( dim_date[Date], "mmm yy" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: month_sort
+
+	column month_sort = YEAR( dim_date[Date] ) * 100 + MONTH( dim_date[Date] )
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+	column month_name = FORMAT( dim_date[Date], "mmm" )
+		dataType: string
+		summarizeBy: none
+		sortByColumn: month
+
+	partition dim_date = calculated
+		mode: import
+		source = CALENDARAUTO()

@@ -1,0 +1,120 @@
+table fact_order_process
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column pay_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: pay_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_to_pay_diff = DATEDIFF(fact_order_process[order_date],fact_order_process[delivery_date],DAY)
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_process = m
+		mode: import
+		queryGroup: 03_facts
+		source =
+				let
+				  Source = orders,
+				  #"Removed columns" = Table.RemoveColumns(Source, {"CustomerCity", "RegionName", "ShipToCity", "BillToCity", "OrderChannel", "Status", "Priority", "OrderTotal"}),
+				  #"Renamed columns" = Table.RenameColumns(#"Removed columns", {{"OrderDate", "order_date"}}),
+				  #"Merged queries" = Table.NestedJoin(#"Renamed columns", {"CustomerName"}, dim_customer, {"customer_name"}, "dim_customer", JoinKind.LeftOuter),
+				  #"Expanded dim_customer" = Table.ExpandTableColumn(#"Merged queries", "dim_customer", {"customer_id"}, {"customer_id"}),
+				  #"Reordered columns" = Table.ReorderColumns(#"Expanded dim_customer", {"OrderID", "CustomerName", "customer_id", "order_date"}),
+				  #"Merged queries 1" = Table.NestedJoin(#"Reordered columns", {"OrderID"}, shipments, {"OrderID"}, "shipments", JoinKind.LeftOuter),
+				  #"Expanded shipments" = Table.ExpandTableColumn(#"Merged queries 1", "shipments", {"ShipmentID", "ShipDate", "DeliveryDate"}, {"ShipmentID", "ShipDate", "DeliveryDate"}),
+				  #"Merged queries 2" = Table.NestedJoin(#"Expanded shipments", {"OrderID"}, INVOICES, {"OrderID"}, "INVOICES", JoinKind.LeftOuter),
+				  #"Expanded INVOICES" = Table.ExpandTableColumn(#"Merged queries 2", "INVOICES", {"InvoiceID", "InvoiceDate"}, {"InvoiceID", "InvoiceDate"}),
+				  #"Merged queries 3" = Table.NestedJoin(#"Expanded INVOICES", {"InvoiceID"}, payments, {"InvoiceID"}, "payments", JoinKind.LeftOuter),
+				  #"Expanded payments" = Table.ExpandTableColumn(#"Merged queries 3", "payments", {"PaymentID", "PayDate"}, {"PaymentID", "PayDate"}),
+				  #"Reordered columns 1" = Table.ReorderColumns(#"Expanded payments", {"OrderID", "InvoiceID", "CustomerName", "customer_id", "order_date", "ShipmentID", "ShipDate", "DeliveryDate", "InvoiceDate", "PaymentID", "PayDate"}),
+				  #"Removed columns 1" = Table.RemoveColumns(#"Reordered columns 1", {"CustomerName"}),
+				  #"Reordered columns 2" = Table.ReorderColumns(#"Removed columns 1", {"OrderID", "customer_id", "InvoiceID", "ShipmentID", "PaymentID", "order_date", "InvoiceDate", "ShipDate", "PayDate", "DeliveryDate"}),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Reordered columns 2", {{"InvoiceID", "invoice_id"}, {"ShipmentID", "shipment_id"}, {"PaymentID", "payment_id"}, {"InvoiceDate", "invoice_date"}, {"ShipDate", "ship_date"}, {"PayDate", "pay_date"}, {"DeliveryDate", "delivery_date"}, {"OrderID", "order_id"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns 1", {{"order_date", type date}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table

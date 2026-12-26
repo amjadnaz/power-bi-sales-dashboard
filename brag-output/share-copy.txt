@@ -1,0 +1,1 @@
+Are sales growing? My Power BI project said -2.2%, then +25.2%, then -3.5%. The data was made up, but the lesson is real: check which months you are counting before you trust a growth number.
